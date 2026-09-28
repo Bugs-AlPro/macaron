@@ -48,7 +48,11 @@ var path = {
     styles: 'src/styles/**/*.scss',
     js: 'src/js/*.js',
     files: 'src/files/*.pdf',
-    images: 'src/img/**/*.{jpg,jpeg,png,webp,svg}',
+    images: 'src/img/**/*.{jpg,JPG,jpeg,png,webp,svg}',
+    font: 'src/fonts/*.{woff,woff2,ttf}',
+    iconPng: 'src/*.png',
+    icon: 'src/*.ico',
+    manifest: 'src/*.webmanifest',
     svgcolor: 'src/img/svgcolor/*.svg',
     svg: 'src/img/svg/*.svg'
   },
@@ -201,4 +205,4 @@ export const watchFiles = () => {
 };
 
 export const build = gulp.series(clean, gulp.parallel(html, styles, images, js, font, files, iconPng, icon, manifest, svgcolor, svg));
-export const watch = gulp.parallel(watchFiles, browserSync);
+export const watch = gulp.series(build, gulp.parallel(watchFiles, browserSync));

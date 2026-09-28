@@ -4,7 +4,7 @@
   --color-accent: hsl(279, 32%, 52%);
   --color-muted: hsl(303, 27%, 31%);
   --color-text: hsl(344, 14%, 15%);
-  --color-sale: hsl(318, 67%, 46%);
+  --color-sale: hsl(34, 95%, 40%);
   --shadow-color: 0deg 0% 63%;
   --shadow-elevation-low:
     0px 0.2px 0.3px hsl(var(--shadow-color) / 0),
@@ -1256,6 +1256,10 @@ li p {
     font-size: 2em;
     cursor: pointer;
     padding: var(--gap-smal);
+    margin: var(--gap-smal);
+    list-style: none;
+    text-align: center;
+    border: 4px solid var(--color-muted);
   }
   .details__question:hover {
     color: var(--color-muted);
@@ -1274,7 +1278,9 @@ li p {
     list-style-type: disc;
   }
   .details__item--bold {
-    border: 2px solid var(--color-accent);
+    border: 2px solid var(--color-muted);
+    background-color: var(--color-muted);
+    color: var(--color-background);
     padding: 5px 10px;
     border-radius: 10px;
   }
@@ -1371,7 +1377,11 @@ li p {
   .details__question {
     font-size: 1.4em;
     cursor: pointer;
+    margin: var(--gap-smal);
     padding: var(--gap-smal);
+    list-style: none;
+    text-align: center;
+    border: 4px solid var(--color-muted);
   }
   .details__question:hover {
     color: var(--color-muted);
@@ -1387,6 +1397,13 @@ li p {
     font-size: 1.4em;
     margin: 15px 10px 15px 40px;
     list-style-type: disc;
+  }
+  .details__item--bold {
+    border: 2px solid var(--color-muted);
+    background-color: var(--color-muted);
+    color: var(--color-background);
+    padding: 5px 10px;
+    border-radius: 10px;
   }
   .details__item::marker {
     color: var(--color-muted);

@@ -1,6 +1,6 @@
 {% import "includes/offer/text-content-offer.html" as transtale %}
 {% import "includes/offer/price-content.html" as price %}
-<!-- import "includes/offer/price-sale.html" as sale  -->
+ <!-- import "includes/offer/price-sale.html" as sale -->
 
 <section class="wrap wrap--offer" id="offer">
   <div class="container">
@@ -52,7 +52,7 @@
 
               {% for item in transtale.detailsGeneralCourse %}
 
-              <li class="details__item">{{ item.ru }}</li>
+              <li class="details__item">{{ item.ru | safe }}</li>
 
               {% endfor %}
 
@@ -160,7 +160,7 @@
           </details>
 
         </li>
-
+<!-- 
         <li class="part__item">
 
           <picture class="part__picture">
@@ -207,9 +207,9 @@
             </ul>
           </details>
 
-        </li>
+        </li> -->
 
-        <li class="part__item">
+        <!-- <li class="part__item">
 
           <picture class="part__picture">
             <source srcset="img/{{ transtale.photo.all.img }}.webp" type="image/webp">
@@ -255,7 +255,7 @@
             </ul>
           </details>
 
-        </li>
+        </li> -->
       </ul>
 
     </div>
