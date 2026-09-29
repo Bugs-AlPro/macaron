@@ -1,11 +1,9 @@
 {% set title = 'Price' %}
 {% set lang = 'ru' %}
+{% set cookiePrompt = false %}
 {% set keywords = 'себестоимость макарон' %}
-{% set description = 'Калькулятор по расчету себестоимости пирожных макарон' %}
-
+{% set description = "Калькулятор стоимости ингредиентов для пирожных макарон" %}
 {% extends "templates/default.html" %}
-
-
 {% macro imageSvg(name, class, width, height) %}
 <svg class="{{ class }}" width="{{ width }}" height="{{ height }}">
   <use xlink:href='img/svg/sprite-black.svg#{{ name }}'></use>
@@ -30,24 +28,14 @@
     atribut }}>
 </picture>
 {% endmacro %}
-
 {% block content %}
-
 </head>
-
 <body>
-
-
+  {% include "includes/cookie/cookie-ru.html" %}
   {% include "includes/header/header-price-ru.html" %}
-
   <main class="main">
-
     {% include "includes/price/price-ru.html" %}
-
   </main>
-
   {% include "includes/footer/footer-ru.html" %}
-
   <script src="js/price.js"></script>
-
   {% endblock %}

@@ -1,11 +1,10 @@
 {% set title = 'Macaron' %}
 {% set lang = 'es' %}
+{% set cookiePrompt = true %}
 {% set keywords = 'Lección de macarons, macarons, cómo cocinar macarons, macaron_de_elena' %}
 {% set description = 'Enseño a cocinar un delicioso postre: Macaron. ¡Incluso si no eres un chef pastelero, asegúrate de
 probar tú mismo en este rol!' %}
-
 {% extends "templates/default.html" %}
-
 {% macro imageSvg(name, class, width, height) %}
 <svg class="{{ class }}" width="{{ width }}" height="{{ height }}">
   <use xlink:href='img/svg/sprite-black.svg#{{ name }}'></use>
@@ -28,20 +27,13 @@ probar tú mismo en este rol!' %}
   <img src="img/{{ name }}.png" alt="{{ alt }}" class="{{ classImg }}" width="{{ width }}" height="{{ height }}">
 </picture>
 {% endmacro %}
-
 {% block content %}
-
 {% include "includes/js/header-js.html" %}
-
 </head>
-
 <body>
-
   {% include "includes/cookie/cookie-es.html" %}
   {% include "includes/header/header-es.html" %}
-
   <main class="main">
-
     {% include "includes/interesting/interesting-es.html" %}
     {% include "includes/youtube/youtube-es.html" %}
     {% include "includes/want/course-es.html" %}
@@ -53,11 +45,7 @@ probar tú mismo en este rol!' %}
     {% include "includes/lava/lava-es.html" %}
     {% include "includes/recive/recive-es.html" %}
     {% include "includes/payment/questions-es.html" %}
-
   </main>
-
   {% include "includes/footer/footer-es.html" %}
-
   {% include "includes/js/footer-js.html" %}
-
   {% endblock %}

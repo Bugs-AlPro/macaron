@@ -20,7 +20,7 @@ var path = {
   src: {
     html: 'src/*.html',
     styles: 'src/styles/*.scss',
-    images: 'src/img/*.{jpg,JPG,jpeg,png,webp,svg}',
+    images: ['src/img/*.{jpg,JPG,jpeg,png,webp,svg}', '!src/img/instagram.png', '!src/img/whatsapp.png'],
     js: 'src/js/*.js',
     font: 'src/fonts/*.{woff,woff2,ttf}',
     files: 'src/files/*.pdf',
@@ -48,7 +48,7 @@ var path = {
     styles: 'src/styles/**/*.scss',
     js: 'src/js/*.js',
     files: 'src/files/*.pdf',
-    images: 'src/img/**/*.{jpg,JPG,jpeg,png,webp,svg}',
+    images: ['src/img/**/*.{jpg,JPG,jpeg,png,webp,svg}', '!src/img/instagram.png', '!src/img/whatsapp.png'],
     font: 'src/fonts/*.{woff,woff2,ttf}',
     iconPng: 'src/*.png',
     icon: 'src/*.ico',
@@ -156,6 +156,11 @@ export const images = () => {
     .pipe(reload({ stream: true }));
 };
 
+export const socialImages = gulp.parallel(
+  () => gulp.src(['src/img/instagram.png', 'src/img/whatsapp.png']).pipe(gulp.dest(path.build.images)),
+  () => gulp.src(['src/img/instagram.png', 'src/img/whatsapp.png']).pipe(webp()).pipe(gulp.dest(path.build.images))
+);
+
 export const svg = () => {
   return gulp
     .src(path.src.svg)
@@ -197,12 +202,13 @@ export const svgcolor = () => {
 export const watchFiles = () => {
   gulp.watch([path.watch.html], html);
   gulp.watch([path.watch.styles], styles);
-  gulp.watch([path.watch.images], images);
+  gulp.watch(path.watch.images, images);
+  gulp.watch(['src/img/instagram.png', 'src/img/whatsapp.png'], socialImages);
   gulp.watch([path.watch.js], js);
   gulp.watch([path.watch.files], files);
   gulp.watch([path.watch.svgcolor], svgcolor);
   gulp.watch([path.watch.svg], svg)
 };
 
-export const build = gulp.series(clean, gulp.parallel(html, styles, images, js, font, files, iconPng, icon, manifest, svgcolor, svg));
+export const build = gulp.series(clean, gulp.parallel(html, styles, images, socialImages, js, font, files, iconPng, icon, manifest, svgcolor, svg));
 export const watch = gulp.series(build, gulp.parallel(watchFiles, browserSync));

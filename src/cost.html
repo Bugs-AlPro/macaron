@@ -1,11 +1,9 @@
 {% set title = 'Price' %}
 {% set lang = 'en' %}
+{% set cookiePrompt = false %}
 {% set keywords = 'cost, price' %}
-{% set description = 'Calculator for calculating the cost of macarons' %}
-
+{% set description = "Ingredient cost calculator for macarons" %}
 {% extends "templates/default.html" %}
-
-
 {% macro imageSvg(name, class, width, height) %}
 <svg class="{{ class }}" width="{{ width }}" height="{{ height }}">
   <use xlink:href='img/svg/sprite-black.svg#{{ name }}'></use>
@@ -30,24 +28,14 @@
     atribut }}>
 </picture>
 {% endmacro %}
-
 {% block content %}
-
 </head>
-
 <body>
-
-
+  {% include "includes/cookie/cookie-en.html" %}
   {% include "includes/header/header-price-en.html" %}
-
   <main class="main">
-
     {% include "includes/price/price-en.html" %}
-
   </main>
-
   {% include "includes/footer/footer-en.html" %}
-
   <script src="js/price.js"></script>
-
   {% endblock %}

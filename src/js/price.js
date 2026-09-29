@@ -16,38 +16,38 @@ const thirdStepSection = document.querySelector('.steps--third');
 const products = [
   {
     name: 'flour',
-    costPerGram: 0,
-    recipeWeight: 0,
+    costPerUnit: 0,
+    recipeQuantity: 0,
     recipeCost: 0
   },
   {
     name: 'sugar',
-    costPerGram: 0,
-    recipeWeight: 0,
+    costPerUnit: 0,
+    recipeQuantity: 0,
     recipeCost: 0
   },
   {
     name: 'powdered-sugar',
-    costPerGram: 0,
-    recipeWeight: 0,
+    costPerUnit: 0,
+    recipeQuantity: 0,
     recipeCost: 0
   },
   {
     name: 'egg',
-    costPerGram: 0,
-    recipeWeight: 0,
+    costPerUnit: 0,
+    recipeQuantity: 0,
     recipeCost: 0
   },
   {
     name: 'chocolate',
-    costPerGram: 0,
-    recipeWeight: 0,
+    costPerUnit: 0,
+    recipeQuantity: 0,
     recipeCost: 0
   },
   {
     name: 'cream',
-    costPerGram: 0,
-    recipeWeight: 0,
+    costPerUnit: 0,
+    recipeQuantity: 0,
     recipeCost: 0
   },
   // Добавьте другие продукты здесь
@@ -68,57 +68,32 @@ let totalFinalCost = 0;
 
 function updateProductData() {
   products.forEach(product => {
-    const packageCost = parseFloat(document.getElementById(product.name.toLowerCase()).value);
-    const packageWeight = parseFloat(document.getElementById(`amount-of-${product.name.toLowerCase()}`).value);
+    const packageCost = Number(document.getElementById(product.name).value);
+    const packageQuantity = Number(document.getElementById("amount-of-" + product.name).value);
+    const recipeQuantity = Number(document.getElementById(product.name + "-recipe").value);
 
-    if (!isNaN(packageCost) && !isNaN(packageWeight) && packageWeight !== 0) {
-      product.costPerGram = packageCost / packageWeight;
-    }
-
-    const itemRecipeWeight = parseFloat(document.getElementById(`${product.name.toLowerCase()}-recipe`).value);
-
-    if (!isNaN(itemRecipeWeight) && itemRecipeWeight !== 0) {
-      product.recipeWeight = itemRecipeWeight;
-      product.recipeCost = itemRecipeWeight * product.costPerGram;
-    }
+    // Package and recipe quantities use matching units (grams, except eggs which use pieces).
+    product.costPerUnit = packageCost / packageQuantity;
+    product.recipeQuantity = recipeQuantity;
+    product.recipeCost = recipeQuantity * product.costPerUnit;
   });
 }
 
-// создаём переменные для подсчёта суммы стоимости продуктов
-const inputs = document.querySelectorAll('.line__input--price');
-const totalPrice = document.getElementById('total-price');
-
-// Назначаем обработчик события input для каждого элемента input
-inputs.forEach(function (input) {
-  input.addEventListener('input', updateTotalPriceSum);
-});
-
-// Функция для подсчета затрат на покупку всех продуктов
-function updateTotalPriceSum() {
-  // Обнуляем сумму перед подсчетом
-  let sum = 0;
-
-  // Проходим по каждому элементу input и добавляем его значение к сумме
-  inputs.forEach(function (input) {
-    // Получаем значение из текущего input и преобразуем его в число
-    const value = parseFloat(input.value);
-
-    // Проверяем, что значение не является NaN (не число), не отрицательное и больше нуля
-    if (!isNaN(value) && value >= 0) {
-      // Если значение корректное (число и не отрицательное), добавляем его к сумме
-      sum += value;
-    } else {
-      // Если значение не корректное, выводим сообщение об ошибке
-      // alert('Введите корректное значение в поле ' + input.placeholder);
-      // Обнуляем значение текущего input
-      input.value = '';
+function validateFields(fieldset) {
+  const fields = [...fieldset.querySelectorAll("input[type=number]")].filter(input => !input.disabled);
+  fields.forEach(input => {
+    input.min = input.classList.contains("line__input--price") ? "0" : "0.01";
+    if (input.id === "shells") {
+      input.min = "1";
+      input.step = "1";
     }
   });
-
-  // Выводим результат в элемент с id "total-price"
-  totalPrice.textContent = sum;
+  const invalidField = fields.find(input => !input.checkValidity());
+  if (!invalidField) return true;
+  invalidField.reportValidity();
+  invalidField.focus();
+  return false;
 }
-
 // Функция для вычисления общей стоимости ингредиентов
 function calculateTotalShellsIngredientsCost() {
   // Используем метод reduce() для суммирования стоимости каждого продукта по рецепту
@@ -131,7 +106,7 @@ function calculateTotalShellsIngredientsWeight() {
   // Используем метод reduce() для суммирования веса ингредиентов крышечек
   const shellsIngredientsWeight = products
     .filter(product => ['flour', 'sugar', 'powdered-sugar'].includes(product.name)) // Выбираем нужные ингредиенты
-    .reduce((total, product) => total + product.recipeWeight, 0); // Суммируем их вес
+    .reduce((total, product) => total + product.recipeQuantity, 0); // Суммируем их вес
   return shellsIngredientsWeight + 110; // Добавляем вес яичного белка
 }
 // Функция для вычисления стоимости одной штуки крышечки
@@ -140,16 +115,10 @@ function calculatePricePerShell(totalCost, quantityShells) {
 }
 // Функция для вычисления общей себестоимости крышечек
 function calculateShellsCost() {
-  const quantityShells = parseFloat(document.getElementById('shells').value);
-
-  if (!isNaN(quantityShells)) {
-    const totalIngredientsCost = calculateTotalShellsIngredientsCost();
-    totalPriceOneShells = calculatePricePerShell(totalIngredientsCost, quantityShells);
-    totalFinalCost = totalPriceOneShells * 2;
-    sumPriceShells = totalIngredientsCost;
-  } else {
-    alert("Ошибка: данных не определены или некорректны.");
-  }
+  const quantityShells = Number(document.getElementById('shells').value);
+  sumPriceShells = calculateTotalShellsIngredientsCost();
+  totalPriceOneShells = calculatePricePerShell(sumPriceShells, quantityShells);
+  totalFinalCost = totalPriceOneShells * 2;
 }
 
 // Функция для получения значения из элемента ввода и преобразования его в число
@@ -162,18 +131,11 @@ function calculateFillingsCost() {
   const quantityFillings = getValueAndParseFloat('fillings');
   const chocolateRecipe = products.find(product => product.name === 'chocolate').recipeCost;
   const creamRecipe = products.find(product => product.name === 'cream').recipeCost;
-
-  if (!isNaN(quantityFillings)) {
-    const sumWeightFillings = products.find(product => product.name === 'chocolate').recipeWeight +
-      products.find(product => product.name === 'cream').recipeWeight;
-    sumPriceFillings = chocolateRecipe + creamRecipe;
-    sumPriceOneGramFillings = sumPriceFillings / sumWeightFillings;
-    totalPriceOneFillings = sumPriceOneGramFillings * quantityFillings;
-    totalFinalCost += totalPriceOneFillings;
-    // console.log("Цена начинки: общая сумма, общий вес, цена за штуку", sumPriceFillings, sumWeightFillings, totalPriceOneFillings);
-  } else {
-    alert("Ошибка: данных не определены или некорректны.");
-  }
+  sumWeightFillings = calculateTotalFillingsIngredientsWeight();
+  sumPriceFillings = chocolateRecipe + creamRecipe;
+  sumPriceOneGramFillings = sumPriceFillings / sumWeightFillings;
+  totalPriceOneFillings = sumPriceOneGramFillings * quantityFillings;
+  totalFinalCost += totalPriceOneFillings;
 }
 
 // Функция для вычисления общего веса ингредиентов крышечек
@@ -181,7 +143,7 @@ function calculateTotalFillingsIngredientsWeight() {
   // Используем метод reduce() для суммирования веса ингредиентов крышечек
   const fillingsIngredientsWeight = products
     .filter(product => ['chocolate', 'cream'].includes(product.name)) // Выбираем нужные ингредиенты
-    .reduce((total, product) => total + product.recipeWeight, 0); // Суммируем их вес
+    .reduce((total, product) => total + product.recipeQuantity, 0); // Суммируем их вес
   return fillingsIngredientsWeight; // Добавляем вес яичного белка
 }
 
@@ -227,6 +189,7 @@ function updateTotalCostDisplay() {
   updateRecipeDisplay('flour-recipe-2', parseFloat(document.getElementById('flour-recipe').value));
   updateRecipeDisplay('sugar-recipe-2', parseFloat(document.getElementById('sugar-recipe').value));
   updateRecipeDisplay('powdered-sugar-recipe-2', parseFloat(document.getElementById('powdered-sugar-recipe').value));
+  updateRecipeDisplay('egg-recipe-2', parseFloat(document.getElementById('egg-recipe').value));
   updateRecipeDisplay('chocolate-recipe-2', parseFloat(document.getElementById('chocolate-recipe').value));
   updateRecipeDisplay('cream-recipe-2', parseFloat(document.getElementById('cream-recipe').value));
 
@@ -271,6 +234,8 @@ function startNextStep() {
 }
 // Функция для обработки нажатия кнопки "Шаг первый"
 function handleNextStep() {
+  if (!validateFields(costForm)) return;
+  updateProductData();
   disableForm(costForm);
   enableForm(priceForm);
 
@@ -289,6 +254,8 @@ function handleNextStep() {
 
 // Функция для обработки нажатия кнопки "Шаг второй"
 function handlePreviousStep() {
+  if (!validateFields(priceForm)) return;
+  updateProductData();
   disableForm(priceForm);
 
   deactivateSection(secondStepSection);
@@ -302,7 +269,6 @@ function handlePreviousStep() {
   // setTimeout(() => togglePreviousSiblingClass(reloadButton, 'steps__body--activ'), 100);
   togglePreviousSiblingClass(reloadButton, 'steps__body--activ');
 
-  updateProductData();
   calculateShellsCost();
   calculateFillingsCost();
   updateTotalCostDisplay();

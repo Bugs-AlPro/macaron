@@ -1,30 +1,49 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="keywords" content="cost, price">
-  <meta name="description" content="Calculator for calculating the cost of macarons">
+  <meta name="description" content="Ingredient cost calculator for macarons">
   <title>Price</title>
-
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
-
   <link rel="stylesheet" href="css/main.css?v=1.84">
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
   
-
 </head>
-
 <body>
-
-
+  
+<dialog class="cookie" id="cookieBox" aria-labelledby="cookieTitle" data-cookie-prompt="false">
+  <div class="cookie__body">
+    <h2 class="cookie__title" id="cookieTitle">Privacy settings</h2>
+    <p class="cookie__text">We use optional analytics and advertising tools only with your permission. Your choice applies across all language versions of this site.</p>
+    <div class="cookie__categories" aria-label="Cookie settings">
+      <div class="cookie__category cookie__category--essential">
+        <div><strong>Essential site settings</strong></div>
+        <span class="cookie__status">Always on</span>
+      </div>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="analytics">
+        <span><strong>Analytics</strong><small>Google Analytics helps us understand how visitors use the site.</small></span>
+      </label>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="marketing">
+        <span><strong>Advertising</strong><small>Meta Pixel helps us measure advertising on Facebook and Instagram.</small></span>
+      </label>
+    </div>
+    <div class="cookie__actions">
+      <button type="button" class="cookie__btn cookie__btn--yes" data-consent-accept aria-pressed="false">Accept all</button>
+      <button type="button" class="cookie__btn cookie__btn--no" data-consent-reject aria-pressed="false">Reject optional</button>
+      <button type="button" class="cookie__btn cookie__btn--save" data-consent-save>Save choices</button>
+      <button type="button" class="cookie__btn cookie__btn--close" data-consent-close>Close</button>
+    </div>
+    <a class="cookie__privacy" href="#privacy">Privacy policy</a>
+  </div>
+</dialog>
   <header class="wrap " id="home">
 
   <div class="header-fixed-wrap header-fixed-wrap--price">
@@ -62,9 +81,7 @@
   </div>
 
 </header>
-
   <main class="main">
-
     
 
 <section class="wrap wrap--price">
@@ -74,7 +91,7 @@
     <div class="block">
       <div class="block__title title">
         <h1 class="title__text">
-          Calculating the cost of macarons
+          Ingredient cost per macaron
         </h1>
       </div>
 
@@ -119,14 +136,14 @@
                   Almond flour
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="flour" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="flour" class="line__input line__input--price"
                     placeholder="The price of flour">
                   <label class="line__smal-label" for="flour">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-flour" placeholder="The amount of grams">
                   <label class="line__smal-label" for="amount-of-flour">
                     grams
@@ -139,14 +156,14 @@
                   Sugar
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="sugar" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="sugar" class="line__input line__input--price"
                     placeholder="The price of sugar">
                   <label class="line__smal-label" for="sugar">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-sugar" placeholder="The amount of grams">
                   <label class="line__smal-label" for="amount-of-sugar">
                     grams
@@ -159,14 +176,14 @@
                   Powdered sugar
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="powdered-sugar" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="powdered-sugar" class="line__input line__input--price"
                     placeholder="The price of powdered sugar">
                   <label class="line__smal-label" for="powdered-sugar">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="500" class="line__input"
+                  <input type="number" min="0" step="any" required value="500" class="line__input"
                     id="amount-of-powdered-sugar" placeholder="The amount of grams">
                   <label class="line__smal-label" for="amount-of-powdered-sugar">
                     grams
@@ -179,14 +196,14 @@
                   Egg white
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="egg" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="egg" class="line__input line__input--price"
                     placeholder="The price of eggs">
                   <label class="line__smal-label" for="egg">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="10" class="line__input"
+                  <input type="number" min="0" step="any" required value="10" class="line__input"
                     id="amount-of-egg" placeholder="The amount of grams">
                   <label class="line__smal-label" for="amount-of-egg">
                     pieces
@@ -201,14 +218,14 @@
                   Chocolate
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="chocolate" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="chocolate" class="line__input line__input--price"
                     placeholder="The price of chocolate">
                   <label class="line__smal-label" for="chocolate">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-chocolate" placeholder="The amount of grams">
                   <label class="line__smal-label" for="amount-of-chocolate">
                     grams
@@ -221,14 +238,14 @@
                   Cream
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="cream" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="cream" class="line__input line__input--price"
                     placeholder="The price of cream">
                   <label class="line__smal-label" for="cream">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-cream" placeholder="The amount of grams">
                   <label class="line__smal-label" for="amount-of-cream">
                     grams
@@ -264,7 +281,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="165" id="flour-recipe"
+                  <input type="number" min="0" step="any" required value="165" id="flour-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="flour-recipe">
                     grams
@@ -278,7 +295,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="150" id="sugar-recipe"
+                  <input type="number" min="0" step="any" required value="150" id="sugar-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="sugar-recipe">
                     grams
@@ -292,7 +309,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="135" id="powdered-sugar-recipe"
+                  <input type="number" min="0" step="any" required value="135" id="powdered-sugar-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="powdered-sugar-recipe">
                     grams
@@ -306,7 +323,7 @@
                   (average of 4 eggs = 110 grams)
                 </label>
                 <div class="line__info">
-                  <input type="number" value="4" id="egg-recipe"
+                  <input type="number" min="0" step="any" required value="4" id="egg-recipe"
                     class="line__input" disabled>
                   <label class="line__smal-label" for="egg-recipe">
                     pieces
@@ -329,7 +346,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="100" id="chocolate-recipe"
+                  <input type="number" min="0" step="any" required value="100" id="chocolate-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="chocolate-recipe">
                     grams
@@ -343,7 +360,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="50" id="cream-recipe"
+                  <input type="number" min="0" step="any" required value="50" id="cream-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="cream-recipe">
                     grams
@@ -364,7 +381,7 @@
                   How many finished shells do you usually get on average after making this recipe?
                 </label>
                 <div class="line__info">
-                  <input type="number" value="50" id="shells" class="line__input">
+                  <input type="number" min="1" step="1" required value="50" id="shells" class="line__input">
                   <label class="line__smal-label" for="shells">
                     pieces
                   </label>
@@ -372,10 +389,10 @@
               </div>
               <div class="form__line line line--price">
                 <label class="line__label" for="fillings">
-                  How many grams of filling do you typically pipe onto each shell on average?
+                  How many grams of filling do you use for one macaron on average?
                 </label>
                 <div class="line__info">
-                  <input type="number" value="10" id="fillings" class="line__input">
+                  <input type="number" min="0" step="any" required value="10" id="fillings" class="line__input">
                   <label class="line__smal-label" for="fillings">
                     grams
                   </label>
@@ -419,8 +436,7 @@
                 </div>
               </div>
               <div class="line-result__note">
-                Note that this amount consists solely of expenses for ingredients. We do not include in this table the cost of
-electricity, equipment depreciation, consumables, and other expenses.
+                This is the cost of ingredients only. It excludes production waste, packaging, labor, electricity, equipment depreciation, payment fees, taxes, and other overheads.
               </div>
               <details class="line-result__details details-price">
                 <summary class="details-price__title">
@@ -466,8 +482,11 @@ electricity, equipment depreciation, consumables, and other expenses.
                     <div class="table-price__name">
                       Almond flour
                     </div>
-                    <div class="table-price__weight"><span id="flour-recipe-2"></span>
-                       gr</div>
+                    <div class="table-price__weight">
+
+  <span id="flour-recipe-2"></span> gr
+
+</div>
                     <div class="table-price__price"><span id="flour-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -476,8 +495,11 @@ electricity, equipment depreciation, consumables, and other expenses.
                     <div class="table-price__name">
                       Sugar
                     </div>
-                    <div class="table-price__weight"><span id="sugar-recipe-2"></span>
-                       gr</div>
+                    <div class="table-price__weight">
+
+  <span id="sugar-recipe-2"></span> gr
+
+</div>
                     <div class="table-price__price"><span id="sugar-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -486,8 +508,11 @@ electricity, equipment depreciation, consumables, and other expenses.
                     <div class="table-price__name">
                       Powdered sugar
                     </div>
-                    <div class="table-price__weight"><span id="powdered-sugar-recipe-2"></span>
-                       gr</div>
+                    <div class="table-price__weight">
+
+  <span id="powdered-sugar-recipe-2"></span> gr
+
+</div>
                     <div class="table-price__price"><span id="powdered-sugar-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -496,8 +521,11 @@ electricity, equipment depreciation, consumables, and other expenses.
                     <div class="table-price__name">
                       Egg white
                     </div>
-                    <div class="table-price__weight"><span id="egg-recipe-2"></span>
-                      110 gr</div>
+                    <div class="table-price__weight">
+
+  110 gr (<span id="egg-recipe-2"></span> pieces)
+
+</div>
                     <div class="table-price__price"><span id="egg-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -609,18 +637,14 @@ electricity, equipment depreciation, consumables, and other expenses.
 
   </div>
 </section>
-
   </main>
-
   
-
 <footer class="wrap wrap--footer">
   <div class="container">
     <div class="footer">
       <div class="footer__title">
         Links
       </div>
-
       <ul class="footer__list footer-links">
         <li class="footer-links__item">
           <a class="footer-links__link" href="https://t.me/macaron_by_elena">
@@ -646,22 +670,18 @@ electricity, equipment depreciation, consumables, and other expenses.
           </a>
         </li>
         <li class="footer-links__item">
-          <details class="privacy">
+          <details class="privacy" id="privacy-policy">
             <summary class="privacy__summary">
               Privacy Policy
             </summary>
-
             
-
             <div class="privacy__title">
               Updated: June 1, 2024
             </div>
             <p class="privacy__text">
               By visiting our website and using our services, you agree to the terms of our privacy policy.
             </p>
-
             
-
             <div class="privacy__title">
               1. Collection and Use of Information
             </div>
@@ -670,9 +690,7 @@ electricity, equipment depreciation, consumables, and other expenses.
 when
 placing an order or registering for a course). The personal data we may collect includes your name and email address.
             </p>
-
             
-
             <div class="privacy__title">
               2. Statistical Data and Analytics
             </div>
@@ -683,9 +701,7 @@ visitors use
 our website. These tools may use cookies to track your activity. You can opt-out of data collection by selecting the
 appropriate settings in your browser or on this site.
             </p>
-
             
-
             <div class="privacy__title">
               3. Processing of Contact Data
             </div>
@@ -694,9 +710,7 @@ appropriate settings in your browser or on this site.
 data, such as
 email addresses, to confirm the provision of services and issue relevant documents (e.g., receipts/invoices).
             </p>
-
             
-
             <div class="privacy__title">
               4. Transfer of Data to Third Parties
             </div>
@@ -706,9 +720,7 @@ law. The
 processing of customer contact data is conducted solely to fulfill the terms of the public offer agreement and is not
 transferred to third parties without your consent.
             </p>
-
             
-
             <div class="privacy__title">
               5. Questions and Contacts
             </div>
@@ -716,9 +728,7 @@ transferred to third parties without your consent.
               If you have any questions regarding our privacy policy, please contact the course author Elena Pronina
 at <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
             </p>
-
             
-
             <div class="privacy__title">
               6. Changes to the Privacy Policy
             </div>
@@ -727,9 +737,7 @@ at <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.
 page.<br>Thank you
 for using our services!
             </p>
-
             
-
           </details>
         </li>
         <li class="footer-links__item">
@@ -737,9 +745,7 @@ for using our services!
             <summary class="privacy__summary">
               Data Processing Policy
             </summary>
-
             
-
             <div class="privacy__title">
               1. Introduction
             </div>
@@ -748,9 +754,7 @@ for using our services!
 processing personal data adhered to by Individual Entrepreneur Elena Pronina
 (hereinafter referred to as the "Company") in accordance with the Law of Georgia on Personal Data Protection.
             </p>
-
             
-
             <div class="privacy__title">
               2. Definitions
             </div>
@@ -763,9 +767,7 @@ provision, access), anonymization, blocking, deletion, destruction of personal d
 Data Subject — an individual to whom the personal data relates.<br>
 Operator — a person organizing and/or carrying out the processing of personal data.
             </p>
-
             
-
             <div class="privacy__title">
               3. Purposes of Personal Data Processing
             </div>
@@ -777,9 +779,7 @@ Accounting.<br>
 Compliance with legal requirements.<br>
 Marketing research and mailings (with the consent of the data subject).
             </p>
-
             
-
             <div class="privacy__title">
               4. Principles of Personal Data Processing
             </div>
@@ -791,9 +791,7 @@ Minimization of the collection and volume of processed data.<br>
 Accuracy, sufficiency, and relevance of data.<br>
 Data retention no longer than necessary for the purposes of processing.
             </p>
-
             
-
             <div class="privacy__title">
               5. Rights of Data Subjects
             </div>
@@ -803,9 +801,7 @@ Access their personal data.<br>
 Rectify, update, or delete their data.
 
             </p>
-
             
-
             <div class="privacy__title">
               6. Personal Data Protection Measures
             </div>
@@ -814,9 +810,7 @@ Rectify, update, or delete their data.
 unauthorized or accidental access, destruction, alteration, blocking, copying, provision, dissemination, as well as from
 other unlawful actions.
             </p>
-
             
-
             <div class="privacy__title">
               7. Transfer of Personal Data to Third Parties
             </div>
@@ -824,9 +818,7 @@ other unlawful actions.
               Transfer of personal data to third parties is carried out only with the consent of the data subject,
 except in cases provided for by law.
             </p>
-
             
-
             <div class="privacy__title">
               8. Company Obligations
             </div>
@@ -836,9 +828,7 @@ Process personal data in accordance with the law.<br>
 Inform data subjects of their rights.<br>
 Notify data subjects of incidents of data leakage or unauthorized access to their personal data.
             </p>
-
             
-
             <div class="privacy__title">
               9. Contact Information
             </div>
@@ -847,9 +837,7 @@ Notify data subjects of incidents of data leakage or unauthorized access to thei
 <b>Legal address</b>: Georgia, Batumi city, Teimuraz Beridze 1 alley, № 4, floor 2<br>
 <b>Email</b>: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
             </p>
-
             
-
             <div class="privacy__title">
               10. Changes and Amendments
             </div>
@@ -858,9 +846,7 @@ Notify data subjects of incidents of data leakage or unauthorized access to thei
 force from the moment it is published on the Company’s website, unless otherwise provided by the new version of the
 Policy.
             </p>
-
             
-
           </details>
         </li>
         <li class="footer-links__item">
@@ -868,9 +854,7 @@ Policy.
             <summary class="privacy__summary">
               Public Contract
             </summary>
-
             
-
             <div class="privacy__title">
               
 PUBLIC CONTRACT FOR THE PROVISION OF COMPREHENSIVE SERVICES IN TRAINING COURSES
@@ -883,9 +867,7 @@ in full, you have no right to use the services for any purpose. Ignorance of the
 from mandatory compliance with the terms and conditions of this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
 1. SUBJECT OF THE AGREEMENT AND THE PROCEDURE FOR ITS CONCLUSION
@@ -901,9 +883,7 @@ entities who accept this Contract, hereinafter referred to as the "Customer", co
 "Parties".
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -912,9 +892,7 @@ entities who accept this Contract, hereinafter referred to as the "Customer", co
 1.2. Under this Contract, the Contractor undertakes to provide paid services by granting access to training courses.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -926,9 +904,7 @@ that they agree with the described volumes and types of services provided, the c
 all the essential terms of the Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -940,9 +916,7 @@ all the essential terms of the Contract.
 
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -952,9 +926,7 @@ all the essential terms of the Contract.
 them in a timely manner in accordance with the terms and conditions set forth in this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -965,9 +937,7 @@ https://macaron-by-elena.com and constitutes a public offer from the Contractor,
 individuals and legal entities, to conclude this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -977,9 +947,7 @@ individuals and legal entities, to conclude this Contract.
 accepting the terms of this Contract in full, without any conditions, exceptions, or reservations.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -990,9 +958,7 @@ details specified in this Contract, or to the details of the direct service prov
 by the Contractor through the website https://macaron-by-elena.com.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1002,9 +968,7 @@ by the Contractor through the website https://macaron-by-elena.com.
 terms of this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               2. TERMS OF SERVICE
             </div>
@@ -1017,9 +981,7 @@ to the Customer in one of the following ways:<br>
 - through the personal account of the course purchase service.
 
             </p>
-
             
-
             <div class="privacy__title">
               3. OBLIGATIONS AND RIGHTS OF THE PARTIES
             </div>
@@ -1028,9 +990,7 @@ to the Customer in one of the following ways:<br>
 
 
             </p>
-
             
-
             <div class="privacy__title">
               3.1. The contractor is obliged to:
             </div>
@@ -1040,9 +1000,7 @@ to the Customer in one of the following ways:<br>
 Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1053,9 +1011,7 @@ Contract.
 (WhatsApp, Telegram, etc.) from the addresses used by the Customer when placing the order.
 
             </p>
-
             
-
             <div class="privacy__title">
               3.2. The Contractor has the right to:
             </div>
@@ -1064,9 +1020,7 @@ Contract.
 3.2.1. Demand payment for the services in accordance with the price list on the website https://macaron-by-elena.com.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1075,9 +1029,7 @@ Contract.
 3.2.2. Require the Customer to comply with the terms of this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1087,9 +1039,7 @@ Contract.
 the Contractor`s own.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1101,9 +1051,7 @@ relevant information at https://macaron-by-elena.com. The Contractor does not un
 Customer of the changes (additions) made by mailing.
 
             </p>
-
             
-
             <div class="privacy__title">
               3.3. The customer is obliged to:
             </div>
@@ -1112,9 +1060,7 @@ Customer of the changes (additions) made by mailing.
 3.3.1. Pay the cost of the services provided by the Contractor in the form of 100% prepayment.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1124,9 +1070,7 @@ Customer of the changes (additions) made by mailing.
 for the proper provision of services.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1135,9 +1079,7 @@ for the proper provision of services.
 3.3.3. Comply with the rules and instructions established by the Contractor related to the provision of services.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1147,9 +1089,7 @@ for the proper provision of services.
 the Contractor.
 
             </p>
-
             
-
             <div class="privacy__title">
               3.4. The customer has the right to:
             </div>
@@ -1158,9 +1098,7 @@ the Contractor.
 3.4.1. Receive services of proper quality in accordance with the terms of this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1170,9 +1108,7 @@ the Contractor.
 services, and if necessary, make suggestions for their improvement.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1182,9 +1118,7 @@ services, and if necessary, make suggestions for their improvement.
 within a reasonable time.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1193,9 +1127,7 @@ within a reasonable time.
 3.4.4. Terminate this Contract in the manner and under the conditions provided in this Contract and applicable law.
 
             </p>
-
             
-
             <div class="privacy__title">
               4. PROCEDURE, CONDITIONS AND FORM OF PAYMENTS
             </div>
@@ -1205,9 +1137,7 @@ within a reasonable time.
 https://macaron-by-elena.com.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1217,9 +1147,7 @@ https://macaron-by-elena.com.
 specialists providing the service.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1229,9 +1157,7 @@ specialists providing the service.
 the Customer.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1241,9 +1167,7 @@ the Customer.
 to the Customer.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1255,9 +1179,7 @@ National Bank of Georgia on the day of payment. For all other Customers, payment
 according to the Contractor`s account details.
 
             </p>
-
             
-
             <div class="privacy__title">
               5. OTHER TERMS
             </div>
@@ -1267,9 +1189,7 @@ according to the Contractor`s account details.
 date of acceptance of this Contract is the date the Contractor receives the specified prepayment.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1278,9 +1198,7 @@ date of acceptance of this Contract is the date the Contractor receives the spec
 5.2. This Contract is drawn up in Russian and English.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1291,9 +1209,7 @@ conclusion and execution of this agreement, and will do everything possible to p
 information received.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1304,9 +1220,7 @@ collection, systematization, accumulation, storage, clarification, use, transfer
 transfer, and other) and to receiving emails and SMS messages.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1316,9 +1230,7 @@ transfer, and other) and to receiving emails and SMS messages.
 posted on the Contractor`s website https://macaron-by-elena.com.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1327,9 +1239,7 @@ posted on the Contractor`s website https://macaron-by-elena.com.
 5.6. The Contractor has the exclusive right to interpret the provisions and conditions of this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1341,9 +1251,7 @@ form on paper. At the same time, the Parties acknowledge that receiving and/or s
 or instant messengers is the official correspondence of the Parties.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1353,9 +1261,7 @@ or instant messengers is the official correspondence of the Parties.
 accounts, bank details and other personal data via e-mail within 5 (five) calendar days from the date of such change.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1369,9 +1275,7 @@ specialists;<br>
 - The Customer`s provision of deliberately false information during the conclusion and/or execution of the Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1381,9 +1285,7 @@ specialists;<br>
 Customer is non-refundable.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1396,9 +1298,7 @@ day the
 Party receives such notification.
 
             </p>
-
             
-
             <div class="privacy__title">
               
             </div>
@@ -1408,9 +1308,7 @@ Party receives such notification.
 right to unilateral refusal by either party in cases provided for in this Contract.
 
             </p>
-
             
-
             <div class="privacy__title">
               6. DETAILS OF THE PERFORMERS
             </div>
@@ -1426,15 +1324,14 @@ Ben’s account – <b>GE65TB7559345064400012</b><br>
 Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
 
             </p>
-
             
-
           </details>
         </li>
+        <li class="footer-links__item footer-links__item--cookie-settings">
+          <button class="cookie-settings" type="button" data-cookie-settings>Change cookie settings</button>
+        </li>
       </ul>
-
       <div class="footer__logo">
-
         <p class="footer__text">
           2021-2026
         </p>
@@ -1450,22 +1347,14 @@ Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron
           </text>
         </svg>
       </div>
-
     </div>
-
   </div>
 </footer>
-
   <script src="js/price.js"></script>
-
   
-
-
+  <script src="js/cookie.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@200..1000&display=swap" rel="stylesheet">
-
-
 </body>
-
 </html>

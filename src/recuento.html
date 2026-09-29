@@ -1,11 +1,9 @@
 {% set title = 'Recuento' %}
 {% set lang = 'es' %}
+{% set cookiePrompt = false %}
 {% set keywords = 'costo, precio' %}
-{% set description = 'Calculadora para calcular el costo de los macarrones' %}
-
+{% set description = "Calculadora del costo de ingredientes para macarons" %}
 {% extends "templates/default.html" %}
-
-
 {% macro imageSvg(name, class, width, height) %}
 <svg class="{{ class }}" width="{{ width }}" height="{{ height }}">
   <use xlink:href='img/svg/sprite-black.svg#{{ name }}'></use>
@@ -30,24 +28,14 @@
     atribut }}>
 </picture>
 {% endmacro %}
-
 {% block content %}
-
 </head>
-
 <body>
-
-
+  {% include "includes/cookie/cookie-es.html" %}
   {% include "includes/header/header-price-es.html" %}
-
   <main class="main">
-
     {% include "includes/price/price-es.html" %}
-
   </main>
-
   {% include "includes/footer/footer-es.html" %}
-
   <script src="js/price.js"></script>
-
   {% endblock %}

@@ -1,16 +1,28 @@
-{% import "includes/cookie/text-content-cookie.html" as transtale %}
-
-<dialog open class="cookie" id="cookieBox" aria-label="{{ transtale.cookie.label.en }}">
-    <div class="cookie__body">
-        <p class="cookie__text">
-            {{ transtale.cookie.text.en | safe }}
-        </p>
-        <button type="button" class="cookie__btn cookie__btn--yes" onclick="window.cookieBox.close()">
-            {{ transtale.cookie.allow.en }}
-        </button>
-        <button type="button" class="cookie__btn cookie__btn--no" onclick="window.cookieBox.close()">
-            {{ transtale.cookie.decline.en }}
-        </button>
-
+{% import "includes/cookie/text-content-cookie.html" as text %}
+<dialog class="cookie" id="cookieBox" aria-labelledby="cookieTitle" data-cookie-prompt="{{ 'true' if cookiePrompt else 'false' }}">
+  <div class="cookie__body">
+    <h2 class="cookie__title" id="cookieTitle">{{ text.cookie.title.en }}</h2>
+    <p class="cookie__text">{{ text.cookie.text.en }}</p>
+    <div class="cookie__categories" aria-label="{{ text.cookie.label.en }}">
+      <div class="cookie__category cookie__category--essential">
+        <div><strong>{{ text.cookie.necessary.en }}</strong></div>
+        <span class="cookie__status">{{ text.cookie.always.en }}</span>
+      </div>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="analytics">
+        <span><strong>{{ text.cookie.analytics.en }}</strong><small>{{ text.cookie.analyticsDescription.en }}</small></span>
+      </label>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="marketing">
+        <span><strong>{{ text.cookie.marketing.en }}</strong><small>{{ text.cookie.marketingDescription.en }}</small></span>
+      </label>
     </div>
+    <div class="cookie__actions">
+      <button type="button" class="cookie__btn cookie__btn--yes" data-consent-accept aria-pressed="false">{{ text.cookie.accept.en }}</button>
+      <button type="button" class="cookie__btn cookie__btn--no" data-consent-reject aria-pressed="false">{{ text.cookie.reject.en }}</button>
+      <button type="button" class="cookie__btn cookie__btn--save" data-consent-save>{{ text.cookie.save.en }}</button>
+      <button type="button" class="cookie__btn cookie__btn--close" data-consent-close>{{ text.cookie.close.en }}</button>
+    </div>
+    <a class="cookie__privacy" href="#privacy">{{ text.cookie.privacy.en }}</a>
+  </div>
 </dialog>

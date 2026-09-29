@@ -1,13 +1,10 @@
 {% set title = 'Macaron' %}
 {% set lang = 'ru' %}
+{% set cookiePrompt = true %}
 {% set keywords = 'обучение макаронс, пирожные макарон, как приготовить макаронс, macaron_by_elena' %}
 {% set description = 'Обучаю приготовлению вкуснейшего десерта - Макарон. Даже если вы не кондитер - обязательно
 попробуйте себя в этой роли!' %}
-
-
-
 {% extends "templates/default.html" %}
-
 {% macro imageSvg(name, class, width, height) %}
 <svg class="{{ class }}" width="{{ width }}" height="{{ height }}">
   <use xlink:href='img/svg/sprite-black.svg#{{ name }}'></use>
@@ -32,21 +29,13 @@
     atribut }}>
 </picture>
 {% endmacro %}
-
 {% block content %}
-
 {% include "includes/js/header-js.html" %}
-
 </head>
-
 <body>
-
   {% include "includes/cookie/cookie-ru.html" %}
-
   {% include "includes/header/header-ru.html" %}
-
   <main class="main">
-
     {% include "includes/interesting/interesting-ru.html" %}
     {% include "includes/youtube/youtube-ru.html" %}
     {% include "includes/want/course-ru.html" %}
@@ -58,11 +47,7 @@
     {% include "includes/lava/lava-ru.html" %}
     {% include "includes/recive/recive-ru.html" %}
     {% include "includes/payment/questions-ru.html" %}
-
   </main>
-
   {% include "includes/footer/footer-ru.html" %}
-
   {% include "includes/js/footer-js.html" %}
-
   {% endblock %}

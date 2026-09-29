@@ -52,14 +52,14 @@
                   {{ item.ingredientRu }}
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="{{ item.id }}" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="{{ item.id }}" class="line__input line__input--price"
                     placeholder="{{ item.inputCoastPlaceholderRu }}">
                   <label class="line__smal-label" for="{{ item.id }}">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="{{ item.inputAmountValue }}" class="line__input"
+                  <input type="number" min="0" step="any" required value="{{ item.inputAmountValue }}" class="line__input"
                     id="amount-of-{{ item.id }}" placeholder="{{ item.inputAmountPlaceholderRu }}">
                   <label class="line__smal-label" for="amount-of-{{ item.id }}">
                     {{ item.inputAmountLabelRu }}
@@ -74,14 +74,14 @@
                   {{ item.ingredientRu }}
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="{{ item.id }}" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="{{ item.id }}" class="line__input line__input--price"
                     placeholder="{{ item.inputCoastPlaceholderRu }}">
                   <label class="line__smal-label" for="{{ item.id }}">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="{{ item.inputAmountValue }}" class="line__input"
+                  <input type="number" min="0" step="any" required value="{{ item.inputAmountValue }}" class="line__input"
                     id="amount-of-{{ item.id }}" placeholder="{{ item.inputAmountPlaceholderRu }}">
                   <label class="line__smal-label" for="amount-of-{{ item.id }}">
                     {{ item.inputAmountLabelRu }}
@@ -117,7 +117,7 @@
                   {{ item.ingredientAltNameRu }}
                 </label>
                 <div class="line__info">
-                  <input type="number" value="{{ item.inputAmountRecipeValue }}" id="{{ item.id }}-recipe"
+                  <input type="number" min="0" step="any" required value="{{ item.inputAmountRecipeValue }}" id="{{ item.id }}-recipe"
                     class="line__input" {{ item.inputAtributDisabled }}>
                   <label class="line__smal-label" for="{{ item.id }}-recipe">
                     {{ item.inputAmountLabelRu }}
@@ -140,7 +140,7 @@
                   {{ item.ingredientAltNameRu }}
                 </label>
                 <div class="line__info">
-                  <input type="number" value="{{ item.inputAmountRecipeValue }}" id="{{ item.id }}-recipe"
+                  <input type="number" min="0" step="any" required value="{{ item.inputAmountRecipeValue }}" id="{{ item.id }}-recipe"
                     class="line__input" {{ item.inputAtributDisabled }}>
                   <label class="line__smal-label" for="{{ item.id }}-recipe">
                     {{ item.inputAmountLabelRu }}
@@ -161,7 +161,7 @@
                   {{ translate.priceGeneral.twoStepResultShells.ru }}
                 </label>
                 <div class="line__info">
-                  <input type="number" value="50" id="shells" class="line__input">
+                  <input type="number" min="1" step="1" required value="50" id="shells" class="line__input">
                   <label class="line__smal-label" for="shells">
                     {{ translate.priceGeneral.twoStepResultPieces.ru }}
                   </label>
@@ -172,7 +172,7 @@
                   {{ translate.priceGeneral.twoStepResultFillings.ru }}
                 </label>
                 <div class="line__info">
-                  <input type="number" value="10" id="fillings" class="line__input">
+                  <input type="number" min="0" step="any" required value="10" id="fillings" class="line__input">
                   <label class="line__smal-label" for="fillings">
                     {{ translate.priceGeneral.twoStepResultGram.ru }}
                   </label>
@@ -262,8 +262,13 @@
                     <div class="table-price__name">
                       {{ item.ingredientRu }}
                     </div>
-                    <div class="table-price__weight"><span id="{{ item.id }}-recipe-2"></span>
-                      {{ item.inputAmountRecipeWeight }} gr</div>
+                    <div class="table-price__weight">
+{% if item.id == "egg" %}
+  {{ item.inputAmountRecipeWeight }} gr (<span id="{{ item.id }}-recipe-2"></span> {{ item.inputAmountLabelRu }})
+{% else %}
+  <span id="{{ item.id }}-recipe-2"></span> gr
+{% endif %}
+</div>
                     <div class="table-price__price"><span id="{{ item.id }}-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>

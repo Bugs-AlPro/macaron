@@ -1,30 +1,49 @@
 
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="keywords" content="себестоимость макарон">
-  <meta name="description" content="Калькулятор по расчету себестоимости пирожных макарон">
+  <meta name="description" content="Калькулятор стоимости ингредиентов для пирожных макарон">
   <title>Price</title>
-
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
-
   <link rel="stylesheet" href="css/main.css?v=1.84">
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
   
-
 </head>
-
 <body>
-
-
+  
+<dialog class="cookie" id="cookieBox" aria-labelledby="cookieTitle" data-cookie-prompt="false">
+  <div class="cookie__body">
+    <h2 class="cookie__title" id="cookieTitle">Настройки конфиденциальности</h2>
+    <p class="cookie__text">Мы используем необязательные счётчики только с вашего согласия. Выбор сохранится для всех языковых страниц этого сайта.</p>
+    <div class="cookie__categories" aria-label="Настройки cookies">
+      <div class="cookie__category cookie__category--essential">
+        <div><strong>Необходимые настройки сайта</strong></div>
+        <span class="cookie__status">Всегда включены</span>
+      </div>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="analytics">
+        <span><strong>Аналитика</strong><small>Google Analytics помогает понять, как посетители пользуются сайтом.</small></span>
+      </label>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="marketing">
+        <span><strong>Реклама</strong><small>Meta Pixel помогает оценивать рекламу в Facebook и Instagram.</small></span>
+      </label>
+    </div>
+    <div class="cookie__actions">
+      <button type="button" class="cookie__btn cookie__btn--yes" data-consent-accept aria-pressed="false">Принять всё</button>
+      <button type="button" class="cookie__btn cookie__btn--no" data-consent-reject aria-pressed="false">Отклонить необязательные</button>
+      <button type="button" class="cookie__btn cookie__btn--save" data-consent-save>Сохранить выбор</button>
+      <button type="button" class="cookie__btn cookie__btn--close" data-consent-close>Закрыть</button>
+    </div>
+    <a class="cookie__privacy" href="#privacy">Политика конфиденциальности</a>
+  </div>
+</dialog>
   <header class="wrap " id="home">
 
   <div class="header-fixed-wrap header-fixed-wrap--price">
@@ -62,9 +81,7 @@
   </div>
 
 </header>
-
   <main class="main">
-
     
 
 <section class="wrap wrap--price">
@@ -74,7 +91,7 @@
     <div class="block">
       <div class="block__title title">
         <h1 class="title__text">
-          Расчет себестоимости макарон
+          Расчёт стоимости ингредиентов на одно пирожное макарон
         </h1>
       </div>
 
@@ -119,14 +136,14 @@
                   Миндальная мука
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="flour" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="flour" class="line__input line__input--price"
                     placeholder="Цена муки">
                   <label class="line__smal-label" for="flour">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-flour" placeholder="Количество грамм">
                   <label class="line__smal-label" for="amount-of-flour">
                     грамм
@@ -139,14 +156,14 @@
                   Сахар
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="sugar" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="sugar" class="line__input line__input--price"
                     placeholder="Цена сахара">
                   <label class="line__smal-label" for="sugar">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-sugar" placeholder="Количество грамм">
                   <label class="line__smal-label" for="amount-of-sugar">
                     грамм
@@ -159,14 +176,14 @@
                   Сахарная пудра
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="powdered-sugar" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="powdered-sugar" class="line__input line__input--price"
                     placeholder="Цена сахарной пудры">
                   <label class="line__smal-label" for="powdered-sugar">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="500" class="line__input"
+                  <input type="number" min="0" step="any" required value="500" class="line__input"
                     id="amount-of-powdered-sugar" placeholder="Количество грамм">
                   <label class="line__smal-label" for="amount-of-powdered-sugar">
                     грамм
@@ -179,14 +196,14 @@
                   Яичный белок
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="egg" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="egg" class="line__input line__input--price"
                     placeholder="Цена яйца">
                   <label class="line__smal-label" for="egg">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="10" class="line__input"
+                  <input type="number" min="0" step="any" required value="10" class="line__input"
                     id="amount-of-egg" placeholder="Количество грамм">
                   <label class="line__smal-label" for="amount-of-egg">
                     штук
@@ -201,14 +218,14 @@
                   Шоколад
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="chocolate" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="chocolate" class="line__input line__input--price"
                     placeholder="Цена шоколада">
                   <label class="line__smal-label" for="chocolate">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-chocolate" placeholder="Количество грамм">
                   <label class="line__smal-label" for="amount-of-chocolate">
                     грамм
@@ -221,14 +238,14 @@
                   Сливки
                 </label>
                 <div class="line__info">
-                  <input type="number" value="1" id="cream" class="line__input line__input--price"
+                  <input type="number" min="0" step="any" required value="1" id="cream" class="line__input line__input--price"
                     placeholder="Цена сливок">
                   <label class="line__smal-label" for="cream">
                     <span class="selected-currency">$</span>
                   </label>
                 </div>
                 <div class="line__info">
-                  <input type="number" value="1000" class="line__input"
+                  <input type="number" min="0" step="any" required value="1000" class="line__input"
                     id="amount-of-cream" placeholder="Количество грамм">
                   <label class="line__smal-label" for="amount-of-cream">
                     грамм
@@ -264,7 +281,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="165" id="flour-recipe"
+                  <input type="number" min="0" step="any" required value="165" id="flour-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="flour-recipe">
                     грамм
@@ -278,7 +295,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="150" id="sugar-recipe"
+                  <input type="number" min="0" step="any" required value="150" id="sugar-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="sugar-recipe">
                     грамм
@@ -292,7 +309,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="135" id="powdered-sugar-recipe"
+                  <input type="number" min="0" step="any" required value="135" id="powdered-sugar-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="powdered-sugar-recipe">
                     грамм
@@ -306,7 +323,7 @@
                   (в среднем 4 яйца = 110 грамм)
                 </label>
                 <div class="line__info">
-                  <input type="number" value="4" id="egg-recipe"
+                  <input type="number" min="0" step="any" required value="4" id="egg-recipe"
                     class="line__input" disabled>
                   <label class="line__smal-label" for="egg-recipe">
                     штук
@@ -329,7 +346,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="100" id="chocolate-recipe"
+                  <input type="number" min="0" step="any" required value="100" id="chocolate-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="chocolate-recipe">
                     грамм
@@ -343,7 +360,7 @@
                   
                 </label>
                 <div class="line__info">
-                  <input type="number" value="50" id="cream-recipe"
+                  <input type="number" min="0" step="any" required value="50" id="cream-recipe"
                     class="line__input" >
                   <label class="line__smal-label" for="cream-recipe">
                     грамм
@@ -364,7 +381,7 @@
                   Сколько готовых крышечек у вас получается в среднем после приготовления этого рецепта?
                 </label>
                 <div class="line__info">
-                  <input type="number" value="50" id="shells" class="line__input">
+                  <input type="number" min="1" step="1" required value="50" id="shells" class="line__input">
                   <label class="line__smal-label" for="shells">
                     штук
                   </label>
@@ -372,10 +389,10 @@
               </div>
               <div class="form__line line line--price">
                 <label class="line__label" for="fillings">
-                  Сколько грамм начинки в среднем вы отсаживаете на каждую крышечку?
+                  Сколько грамм начинки вы используете для одного пирожного макарон?
                 </label>
                 <div class="line__info">
-                  <input type="number" value="10" id="fillings" class="line__input">
+                  <input type="number" min="0" step="any" required value="10" id="fillings" class="line__input">
                   <label class="line__smal-label" for="fillings">
                     грамм
                   </label>
@@ -419,9 +436,7 @@
                 </div>
               </div>
               <div class="line-result__note">
-                Обратите внимание, что эта сумма состоит исключительно из расходов на продукты. Мы не учитываем в этой
-таблице стоимость затрат на электроэнергию, износ оборудования, расходные материалы и
-другое.
+                Это стоимость только ингредиентов. Она не включает потери при производстве, упаковку, работу, электричество, амортизацию оборудования, комиссии и налоги.
               </div>
               <details class="line-result__details details-price">
                 <summary class="details-price__title">
@@ -467,8 +482,11 @@
                     <div class="table-price__name">
                       Миндальная мука
                     </div>
-                    <div class="table-price__weight"><span id="flour-recipe-2"></span>
-                       gr</div>
+                    <div class="table-price__weight">
+
+  <span id="flour-recipe-2"></span> gr
+
+</div>
                     <div class="table-price__price"><span id="flour-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -477,8 +495,11 @@
                     <div class="table-price__name">
                       Сахар
                     </div>
-                    <div class="table-price__weight"><span id="sugar-recipe-2"></span>
-                       gr</div>
+                    <div class="table-price__weight">
+
+  <span id="sugar-recipe-2"></span> gr
+
+</div>
                     <div class="table-price__price"><span id="sugar-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -487,8 +508,11 @@
                     <div class="table-price__name">
                       Сахарная пудра
                     </div>
-                    <div class="table-price__weight"><span id="powdered-sugar-recipe-2"></span>
-                       gr</div>
+                    <div class="table-price__weight">
+
+  <span id="powdered-sugar-recipe-2"></span> gr
+
+</div>
                     <div class="table-price__price"><span id="powdered-sugar-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -497,8 +521,11 @@
                     <div class="table-price__name">
                       Яичный белок
                     </div>
-                    <div class="table-price__weight"><span id="egg-recipe-2"></span>
-                      110 gr</div>
+                    <div class="table-price__weight">
+
+  110 gr (<span id="egg-recipe-2"></span> штук)
+
+</div>
                     <div class="table-price__price"><span id="egg-recipe-cost">0</span> <span
                         class="selected-currency">$</span></div>
                   </div>
@@ -610,18 +637,14 @@
 
   </div>
 </section>
-
   </main>
-
   
-
 <footer class="wrap wrap--footer">
   <div class="container">
     <div class="footer">
       <div class="footer__title">
         Ссылки
       </div>
-
       <ul class="footer__list footer-links">
         <li class="footer-links__item">
           <a class="footer-links__link" href="https://t.me/macaron_by_elena">
@@ -647,14 +670,11 @@
           </a>
         </li>
         <li class="footer-links__item">
-          <details class="privacy">
-
+          <details class="privacy" id="privacy-policy">
             <summary class="privacy__summary">
               Политика конфиденциальности
             </summary>
-
             
-
             <div class="privacy__title">
               Обновлено: 01 июня 2024
             </div>
@@ -662,9 +682,7 @@
               Посетив наш сайт и используя наши услуги, вы соглашаетесь с условиями нашей
 политики конфиденциальности.
             </p>
-
             
-
             <div class="privacy__title">
               1. Сбор и использование информации
             </div>
@@ -674,9 +692,7 @@
 добровольно (например, при оформлении заказа или регистрации на курс). Личные данные, которые мы можем собирать,
 включают ваше имя и электронный адрес.
             </p>
-
             
-
             <div class="privacy__title">
               2. Статистические данные и аналитика
             </div>
@@ -688,9 +704,7 @@
 активности. Вы можете отказаться от сбора статистических данных, выбрав соответствующие настройки в браузере или на
 сайте.
             </p>
-
             
-
             <div class="privacy__title">
               3. Обработка контактных данных
             </div>
@@ -700,9 +714,7 @@
 такие как электронный адрес, для подтверждения факта оказания услуг и оформления соответствующих документов (например,
 квитанции/счета-фактуры).
             </p>
-
             
-
             <div class="privacy__title">
               4. Передача данных третьим сторонам
             </div>
@@ -712,9 +724,7 @@
 выполнения
 условий договора оферты и не передается третьим лицам без вашего согласия.
             </p>
-
             
-
             <div class="privacy__title">
               5. Вопросы и контакты
             </div>
@@ -724,9 +734,7 @@
 по адресу электронной почты <a class="privacy__link"
   href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
             </p>
-
             
-
             <div class="privacy__title">
               6. Изменения в политике конфиденциальности
             </div>
@@ -734,20 +742,15 @@
               Мы оставляем за собой право вносить изменения в нашу политику конфиденциальности.
 Любые изменения будут опубликованы на этой странице.<br>Благодарим за использование наших услуг!
             </p>
-
             
-
           </details>
         </li>
         <li class="footer-links__item">
           <details class="privacy">
-
             <summary class="privacy__summary">
               Политика обработки данных
             </summary>
-
             
-
             <div class="privacy__title">
               1. Введение
             </div>
@@ -756,9 +759,7 @@
 данных, соблюдаемый Индивидуальным предпринимателем Еленой Прониной (далее — «Компания»), в соответствии с Законом
 Грузии о защите персональных данных.
             </p>
-
             
-
             <div class="privacy__title">
               2. Определения
             </div>
@@ -772,9 +773,7 @@
 <br>Оператор — лицо, организующее и/или осуществляющее обработку персональных данных.
 
             </p>
-
             
-
             <div class="privacy__title">
               3. Цели обработки персональных данных
             </div>
@@ -787,9 +786,7 @@
 Маркетинговые исследования и рассылки (с согласия субъекта данных).
 
             </p>
-
             
-
             <div class="privacy__title">
               4. Принципы обработки персональных данных
             </div>
@@ -802,9 +799,7 @@
 Сохранение данных не дольше, чем это необходимо для целей обработки.
 
             </p>
-
             
-
             <div class="privacy__title">
               5. Права субъектов данных
             </div>
@@ -813,9 +808,7 @@
 Доступ к своим персональным данным.<br>
 Исправление, обновление или удаление своих данных.
             </p>
-
             
-
             <div class="privacy__title">
               6. Меры по защите персональных данных
             </div>
@@ -824,9 +817,7 @@
 несанкционированного или случайного доступа, уничтожения, изменения, блокирования, копирования, предоставления,
 распространения, а также от иных неправомерных действий.
             </p>
-
             
-
             <div class="privacy__title">
               7. Передача персональных данных третьим лицам
             </div>
@@ -834,9 +825,7 @@
               Передача персональных данных третьим лицам осуществляется только с согласия субъекта данных, за
 исключением случаев, предусмотренных законодательством.
             </p>
-
             
-
             <div class="privacy__title">
               8. Обязанности компании
             </div>
@@ -846,9 +835,7 @@
 Информировать субъектов данных об их правах.<br>
 Уведомлять субъектов данных о фактах утечки или неправомерного доступа к их персональным данным.
             </p>
-
             
-
             <div class="privacy__title">
               9. Контактная информация
             </div>
@@ -857,9 +844,7 @@
 <b>Юридический адрес</b>: Грузия, г. Батуми, 1-ый переулок Теймураза Беридзе 4, этаж 2<br>
 <b>Email</b>: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
             </p>
-
             
-
             <div class="privacy__title">
               10. Изменения и дополнения
             </div>
@@ -867,20 +852,15 @@
               Компания оставляет за собой право вносить изменения в настоящую Политику. Новая редакция Политики
 вступает в силу с момента ее опубликования на сайте Компании, если иное не предусмотрено новой редакцией Политики.
             </p>
-
             
-
           </details>
         </li>
         <li class="footer-links__item">
           <details class="privacy">
-
             <summary class="privacy__summary">
               Договор оферты
             </summary>
-
             
-
             <div class="privacy__title">
               
 ПУБЛИЧНЫЙ ДОГОВОР В СФЕРЕ ОКАЗАНИЯ КОМПЛЕКСНЫХ УСЛУГ ПО ПРЕДОСТАВЛЕНИЮ ОБУЧАЮЩИХ КУРСОВ
@@ -894,7 +874,6 @@
 ознакомление с ним не освобождает Вас от обязательного соблюдения его положений и условий.
             </p>
             
-
             <div class="privacy__title">
               
 1. ПРЕДМЕТ ДОГОВОРА И ПОРЯДОК ЕГО ЗАКЛЮЧЕНИЯ
@@ -912,7 +891,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -923,7 +901,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -936,7 +913,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -950,7 +926,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -961,7 +936,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -973,7 +947,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -985,7 +958,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -997,7 +969,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1008,7 +979,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               2. УСЛОВИЯ ОКАЗАНИЯ УСЛУГ
             </div>
@@ -1022,7 +992,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3. ОБЯЗАННОСТИ И ПРАВА СТОРОН
             </div>
@@ -1032,7 +1001,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.1. Исполнитель обязан:
             </div>
@@ -1043,7 +1011,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1056,7 +1023,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.2. Исполнитель имеет право:
             </div>
@@ -1066,7 +1032,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1076,7 +1041,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1086,7 +1050,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1099,7 +1062,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.3. Заказчик обязан:
             </div>
@@ -1109,7 +1071,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1120,7 +1081,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1130,7 +1090,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1141,7 +1100,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.4. Заказчик имеет право:
             </div>
@@ -1151,7 +1109,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1162,7 +1119,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1173,7 +1129,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1184,7 +1139,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               4. ПОРЯДОК, УСЛОВИЯ И ФОРМА РАСЧЕТОВ
             </div>
@@ -1195,7 +1149,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1206,7 +1159,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1216,7 +1168,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1226,7 +1177,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1238,7 +1188,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               5. ПРОЧИЕ УСЛОВИЯ
             </div>
@@ -1249,7 +1198,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1259,7 +1207,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1270,7 +1217,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1282,7 +1228,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1293,7 +1238,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1303,7 +1247,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1315,7 +1258,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1327,7 +1269,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1342,7 +1283,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1353,7 +1293,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1366,7 +1305,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -1377,7 +1315,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               6. РЕКВИЗИТЫ ИСПОЛНИТЕЛЯ
             </div>
@@ -1394,13 +1331,13 @@ Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron
 
             </p>
             
-
           </details>
         </li>
+        <li class="footer-links__item footer-links__item--cookie-settings">
+          <button class="cookie-settings" type="button" data-cookie-settings>Изменить настройки cookies</button>
+        </li>
       </ul>
-
       <div class="footer__logo">
-
         <p class="footer__text">
           2021-2026
         </p>
@@ -1416,22 +1353,14 @@ Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron
           </text>
         </svg>
       </div>
-
     </div>
-
   </div>
 </footer>
-
   <script src="js/price.js"></script>
-
   
-
-
+  <script src="js/cookie.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@200..1000&display=swap" rel="stylesheet">
-
-
 </body>
-
 </html>

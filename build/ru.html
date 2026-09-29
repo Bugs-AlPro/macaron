@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,97 +8,44 @@
   <meta name="description" content="Обучаю приготовлению вкуснейшего десерта - Макарон. Даже если вы не кондитер - обязательно
 попробуйте себя в этой роли!">
   <title>Macaron</title>
-
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
-
   <link rel="stylesheet" href="css/main.css?v=1.84">
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
   
-
-<!-- // Define dataLayer and the gtag function. -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-
-  // Default ad_storage to 'denied' as a placeholder
-  // Determine actual values based on your own requirements
-  gtag("consent", "default", {
-    ad_storage: "denied",
-    analytics_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    wait_for_update: 500
-  });
-
-</script>
-
-<!-- Google tag (gtag.js) -->
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GH6SCG1VL8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  gtag('js', new Date());
-
-  gtag('config', 'G-GH6SCG1VL8', {
-    'cookieFlags': 'SameSite=None; Secure'
-  });
-</script>
-
-<!-- Facebook Pixel Code -->
-<script>
-  !function (f, b, e, v, n, t, s) {
-    if (f.fbq) return; n = f.fbq = function () {
-      n.callMethod ?
-        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-    };
-    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-    n.queue = []; t = b.createElement(e); t.async = !0;
-    t.src = v; s = b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t, s)
-  }
-    (window, document, 'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1138973390049442', {
-    autoConfig: true,
-    domain: 'macaron-by-elena.com'
-  });
-
-  fbq('consent', 'revoke');
-  fbq('track', 'PageView');
-</script>
-<noscript>
-  <img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1138973390049442&ev=PageView&noscript=1" />
-</noscript>
-<!-- End Facebook Pixel Code -->
-
+<!-- Optional analytics and advertising tags are loaded only after consent. -->
 </head>
-
 <body>
-
   
-
-<dialog open class="cookie" id="cookieBox" aria-label="Окно согласия на сбор статистики">
-    <div class="cookie__body">
-        <p class="cookie__text">
-            Этот сайт использует файлы <b>cookie</b> для анализа статистики посещяемости сайта.
-        </p>
-        <button type="button" class="cookie__btn cookie__btn--yes" onclick="window.cookieBox.close()">
-            Принять
-        </button>
-        <button type="button" class="cookie__btn cookie__btn--no" onclick="window.cookieBox.close()">
-            Отклонить
-        </button>
-
+<dialog class="cookie" id="cookieBox" aria-labelledby="cookieTitle" data-cookie-prompt="true">
+  <div class="cookie__body">
+    <h2 class="cookie__title" id="cookieTitle">Настройки конфиденциальности</h2>
+    <p class="cookie__text">Мы используем необязательные счётчики только с вашего согласия. Выбор сохранится для всех языковых страниц этого сайта.</p>
+    <div class="cookie__categories" aria-label="Настройки cookies">
+      <div class="cookie__category cookie__category--essential">
+        <div><strong>Необходимые настройки сайта</strong></div>
+        <span class="cookie__status">Всегда включены</span>
+      </div>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="analytics">
+        <span><strong>Аналитика</strong><small>Google Analytics помогает понять, как посетители пользуются сайтом.</small></span>
+      </label>
+      <label class="cookie__category">
+        <input type="checkbox" data-consent-category="marketing">
+        <span><strong>Реклама</strong><small>Meta Pixel помогает оценивать рекламу в Facebook и Instagram.</small></span>
+      </label>
     </div>
+    <div class="cookie__actions">
+      <button type="button" class="cookie__btn cookie__btn--yes" data-consent-accept aria-pressed="false">Принять всё</button>
+      <button type="button" class="cookie__btn cookie__btn--no" data-consent-reject aria-pressed="false">Отклонить необязательные</button>
+      <button type="button" class="cookie__btn cookie__btn--save" data-consent-save>Сохранить выбор</button>
+      <button type="button" class="cookie__btn cookie__btn--close" data-consent-close>Закрыть</button>
+    </div>
+    <a class="cookie__privacy" href="#privacy">Политика конфиденциальности</a>
+  </div>
 </dialog>
-
   <header class="wrap wrap--header" id="home">
 
   <div class="sale-wrap">
@@ -451,9 +397,7 @@
   </div>
 
 </header>
-
   <main class="main">
-
     
 
 
@@ -1820,18 +1764,14 @@
   </div>
 
 </section>
-
   </main>
-
   
-
 <footer class="wrap wrap--footer">
   <div class="container">
     <div class="footer">
       <div class="footer__title">
         Ссылки
       </div>
-
       <ul class="footer__list footer-links">
         <li class="footer-links__item">
           <a class="footer-links__link" href="https://t.me/macaron_by_elena">
@@ -1857,14 +1797,11 @@
           </a>
         </li>
         <li class="footer-links__item">
-          <details class="privacy">
-
+          <details class="privacy" id="privacy-policy">
             <summary class="privacy__summary">
               Политика конфиденциальности
             </summary>
-
             
-
             <div class="privacy__title">
               Обновлено: 01 июня 2024
             </div>
@@ -1872,9 +1809,7 @@
               Посетив наш сайт и используя наши услуги, вы соглашаетесь с условиями нашей
 политики конфиденциальности.
             </p>
-
             
-
             <div class="privacy__title">
               1. Сбор и использование информации
             </div>
@@ -1884,9 +1819,7 @@
 добровольно (например, при оформлении заказа или регистрации на курс). Личные данные, которые мы можем собирать,
 включают ваше имя и электронный адрес.
             </p>
-
             
-
             <div class="privacy__title">
               2. Статистические данные и аналитика
             </div>
@@ -1898,9 +1831,7 @@
 активности. Вы можете отказаться от сбора статистических данных, выбрав соответствующие настройки в браузере или на
 сайте.
             </p>
-
             
-
             <div class="privacy__title">
               3. Обработка контактных данных
             </div>
@@ -1910,9 +1841,7 @@
 такие как электронный адрес, для подтверждения факта оказания услуг и оформления соответствующих документов (например,
 квитанции/счета-фактуры).
             </p>
-
             
-
             <div class="privacy__title">
               4. Передача данных третьим сторонам
             </div>
@@ -1922,9 +1851,7 @@
 выполнения
 условий договора оферты и не передается третьим лицам без вашего согласия.
             </p>
-
             
-
             <div class="privacy__title">
               5. Вопросы и контакты
             </div>
@@ -1934,9 +1861,7 @@
 по адресу электронной почты <a class="privacy__link"
   href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
             </p>
-
             
-
             <div class="privacy__title">
               6. Изменения в политике конфиденциальности
             </div>
@@ -1944,20 +1869,15 @@
               Мы оставляем за собой право вносить изменения в нашу политику конфиденциальности.
 Любые изменения будут опубликованы на этой странице.<br>Благодарим за использование наших услуг!
             </p>
-
             
-
           </details>
         </li>
         <li class="footer-links__item">
           <details class="privacy">
-
             <summary class="privacy__summary">
               Политика обработки данных
             </summary>
-
             
-
             <div class="privacy__title">
               1. Введение
             </div>
@@ -1966,9 +1886,7 @@
 данных, соблюдаемый Индивидуальным предпринимателем Еленой Прониной (далее — «Компания»), в соответствии с Законом
 Грузии о защите персональных данных.
             </p>
-
             
-
             <div class="privacy__title">
               2. Определения
             </div>
@@ -1982,9 +1900,7 @@
 <br>Оператор — лицо, организующее и/или осуществляющее обработку персональных данных.
 
             </p>
-
             
-
             <div class="privacy__title">
               3. Цели обработки персональных данных
             </div>
@@ -1997,9 +1913,7 @@
 Маркетинговые исследования и рассылки (с согласия субъекта данных).
 
             </p>
-
             
-
             <div class="privacy__title">
               4. Принципы обработки персональных данных
             </div>
@@ -2012,9 +1926,7 @@
 Сохранение данных не дольше, чем это необходимо для целей обработки.
 
             </p>
-
             
-
             <div class="privacy__title">
               5. Права субъектов данных
             </div>
@@ -2023,9 +1935,7 @@
 Доступ к своим персональным данным.<br>
 Исправление, обновление или удаление своих данных.
             </p>
-
             
-
             <div class="privacy__title">
               6. Меры по защите персональных данных
             </div>
@@ -2034,9 +1944,7 @@
 несанкционированного или случайного доступа, уничтожения, изменения, блокирования, копирования, предоставления,
 распространения, а также от иных неправомерных действий.
             </p>
-
             
-
             <div class="privacy__title">
               7. Передача персональных данных третьим лицам
             </div>
@@ -2044,9 +1952,7 @@
               Передача персональных данных третьим лицам осуществляется только с согласия субъекта данных, за
 исключением случаев, предусмотренных законодательством.
             </p>
-
             
-
             <div class="privacy__title">
               8. Обязанности компании
             </div>
@@ -2056,9 +1962,7 @@
 Информировать субъектов данных об их правах.<br>
 Уведомлять субъектов данных о фактах утечки или неправомерного доступа к их персональным данным.
             </p>
-
             
-
             <div class="privacy__title">
               9. Контактная информация
             </div>
@@ -2067,9 +1971,7 @@
 <b>Юридический адрес</b>: Грузия, г. Батуми, 1-ый переулок Теймураза Беридзе 4, этаж 2<br>
 <b>Email</b>: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
             </p>
-
             
-
             <div class="privacy__title">
               10. Изменения и дополнения
             </div>
@@ -2077,20 +1979,15 @@
               Компания оставляет за собой право вносить изменения в настоящую Политику. Новая редакция Политики
 вступает в силу с момента ее опубликования на сайте Компании, если иное не предусмотрено новой редакцией Политики.
             </p>
-
             
-
           </details>
         </li>
         <li class="footer-links__item">
           <details class="privacy">
-
             <summary class="privacy__summary">
               Договор оферты
             </summary>
-
             
-
             <div class="privacy__title">
               
 ПУБЛИЧНЫЙ ДОГОВОР В СФЕРЕ ОКАЗАНИЯ КОМПЛЕКСНЫХ УСЛУГ ПО ПРЕДОСТАВЛЕНИЮ ОБУЧАЮЩИХ КУРСОВ
@@ -2104,7 +2001,6 @@
 ознакомление с ним не освобождает Вас от обязательного соблюдения его положений и условий.
             </p>
             
-
             <div class="privacy__title">
               
 1. ПРЕДМЕТ ДОГОВОРА И ПОРЯДОК ЕГО ЗАКЛЮЧЕНИЯ
@@ -2122,7 +2018,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2133,7 +2028,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2146,7 +2040,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2160,7 +2053,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2171,7 +2063,6 @@
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2183,7 +2074,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2195,7 +2085,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2207,7 +2096,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2218,7 +2106,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               2. УСЛОВИЯ ОКАЗАНИЯ УСЛУГ
             </div>
@@ -2232,7 +2119,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3. ОБЯЗАННОСТИ И ПРАВА СТОРОН
             </div>
@@ -2242,7 +2128,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.1. Исполнитель обязан:
             </div>
@@ -2253,7 +2138,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2266,7 +2150,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.2. Исполнитель имеет право:
             </div>
@@ -2276,7 +2159,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2286,7 +2168,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2296,7 +2177,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2309,7 +2189,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.3. Заказчик обязан:
             </div>
@@ -2319,7 +2198,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2330,7 +2208,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2340,7 +2217,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2351,7 +2227,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               3.4. Заказчик имеет право:
             </div>
@@ -2361,7 +2236,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2372,7 +2246,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2383,7 +2256,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2394,7 +2266,6 @@ https://macaron-by-elena.com и является публичным предло
 
             </p>
             
-
             <div class="privacy__title">
               4. ПОРЯДОК, УСЛОВИЯ И ФОРМА РАСЧЕТОВ
             </div>
@@ -2405,7 +2276,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2416,7 +2286,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2426,7 +2295,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2436,7 +2304,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2448,7 +2315,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               5. ПРОЧИЕ УСЛОВИЯ
             </div>
@@ -2459,7 +2325,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2469,7 +2334,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2480,7 +2344,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2492,7 +2355,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2503,7 +2365,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2513,7 +2374,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2525,7 +2385,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2537,7 +2396,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2552,7 +2410,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2563,7 +2420,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2576,7 +2432,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               
             </div>
@@ -2587,7 +2442,6 @@ https://macaron-by-elena.com.
 
             </p>
             
-
             <div class="privacy__title">
               6. РЕКВИЗИТЫ ИСПОЛНИТЕЛЯ
             </div>
@@ -2604,13 +2458,13 @@ Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron
 
             </p>
             
-
           </details>
         </li>
+        <li class="footer-links__item footer-links__item--cookie-settings">
+          <button class="cookie-settings" type="button" data-cookie-settings>Изменить настройки cookies</button>
+        </li>
       </ul>
-
       <div class="footer__logo">
-
         <p class="footer__text">
           2021-2026
         </p>
@@ -2626,25 +2480,16 @@ Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron
           </text>
         </svg>
       </div>
-
     </div>
-
   </div>
 </footer>
-
-  <script src="js/cookie.js"></script>
-<!-- <script src="js/tiny.js"></script> -->
+  <!-- <script src="js/tiny.js"></script> -->
 <!-- <script src="js/slider-settings.js"></script> -->
-
 <script src="js/buy-btn.js"></script>
-
 <script src="js/swiper-bundle.min.js"></script>
 <script src="js/swiper-settings.js"></script>
-
 <!-- <script src="js/particles.min.js"></script> -->
 <!-- <script src="js/snow.js"></script> -->
-
-
 <!-- Ниже скрипт подключающий пиксель. Чтобы он работал нужно добавить класс pixel-btn к элементу на который будут нажимать. -->
 <!-- <script type="text/javascript">
     const pixelBtn = document.querySelector('.pixel-btn');
@@ -2652,15 +2497,10 @@ Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron
       fbq('track', 'AddToWishlist');
     })
   </script> -->
-
   
-
-
+  <script src="js/cookie.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@200..1000&display=swap" rel="stylesheet">
-
-
 </body>
-
 </html>
