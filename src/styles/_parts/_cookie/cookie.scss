@@ -1,19 +1,22 @@
-.cookie {
+@include media-up(lg) {
+  .cookie {
   position: fixed;
   z-index: 300;
   inset: auto 0 0;
   box-sizing: border-box;
-  width: min(100%, 980px);
+  width: min(100%, 960px);
   max-width: 100%;
   max-height: min(92vh, 760px);
   overflow-y: auto;
   margin: 0 auto;
   padding: clamp(18px, 3vw, 30px);
   border: 1px solid rgba(255, 255, 255, .24);
-  border-radius: 18px 18px 0 0;
+  // border-radius: 18px 18px 0 0;
   color: var(--color-background);
   background: var(--color-muted);
   box-shadow: var(--shadow-elevation-high-muted);
+  inset: auto 20px 20px;
+  border-radius: 18px;
   &::backdrop {
     background: rgba(35, 24, 32, .48);
   }
@@ -53,8 +56,19 @@
       margin: 2px 0 0;
       accent-color: var(--color-accent);
     }
-    strong,
+    summary {
+      text-decoration: underline;
+      // text-underline-offset: 3px;
+      display: block;
+    font-size: 1em;
+    padding-bottom: 5px;
+    }
+
     small {
+      margin-top: 3px;
+      color: rgba(255, 255, 255, .82);
+      font-size: 1em;
+      // line-height: 1.4;
       display: block;
     }
     small {
@@ -108,15 +122,159 @@
       display: none;
     }
   }
-  &__privacy {
-    width: fit-content;
+  // &__privacy {
+  //   width: fit-content;
+  //   color: var(--color-background);
+  //   text-underline-offset: 3px;
+  // }
+    &__privacy-box {
     color: var(--color-background);
+    display: flex;
+    justify-content: space-between;
+  }
+  &__privacy {
     text-underline-offset: 3px;
+    color: var(--color-background);
+    background: transparent;
+    font: inherit;
+    border: none;
+    cursor: pointer;
   }
 }
-@include media-up(lg) {
-  .cookie {
-    inset: auto 20px 20px;
-    border-radius: 18px;
+}
+@include media-down(lg) {
+.cookie {
+  position: fixed;
+  z-index: 300;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: min(100%, 980px);
+  max-width: 100%;
+  max-height: min(92vh, 760px);
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 18px 18px 0 0;
+  color: var(--color-background);
+  background: var(--color-muted);
+  box-shadow: var(--shadow-elevation-high-muted);
+  &::backdrop {
+    background: rgba(35, 24, 32, .48);
   }
+  &__body {
+    display: grid;
+    gap: 13px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  &__title {
+    margin: 0;
+    color: var(--color-background);
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  }
+  &__text {
+    margin: 0;
+    color: var(--color-background);
+    line-height: 1.2;
+  }
+  &__categories {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: auto auto;
+    gap: 7px;
+  }
+  &__category {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .07);
+    cursor: pointer;
+    input {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--color-accent);
+    }
+    summary {
+      text-decoration: underline;
+      // text-underline-offset: 3px;
+      display: block;
+    font-size: 1em;
+    padding-bottom: 5px;
+    }
+
+    small {
+      margin-top: 3px;
+      color: rgba(255, 255, 255, .82);
+      font-size: 1em;
+      // line-height: 1.4;
+      display: block;
+    }
+    &--essential {
+      justify-content: space-between;
+      cursor: default;
+      grid-column: span 2;
+    }
+  }
+  &__status {
+    white-space: nowrap;
+    font-size: .9em;
+    opacity: .82;
+  }
+  &__actions {
+    display: flex;
+    // flex-direction: row-reverse;
+    // justify-content: space-between;
+    // flex-wrap: wrap;
+    gap: 10px;
+  }
+  &__btn {
+    // min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 8px;
+    color: var(--color-background);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+    &:hover,
+    &:focus-visible,
+    &--selected {
+      border-color: var(--color-background);
+      color: var(--color-muted);
+      background: var(--color-background);
+    }
+    &:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+    &--yes {
+      border-color: var(--color-background);
+      color: var(--color-muted);
+      background: var(--color-background);
+    }
+    &[hidden] {
+      display: none;
+    }
+
+  }
+  &__privacy-box {
+    color: var(--color-background);
+    display: flex;
+    justify-content: space-between;
+  }
+  &__privacy {
+    text-underline-offset: 3px;
+    color: var(--color-background);
+    background: transparent;
+    font: inherit;
+    border: none;
+  }
+}
 }

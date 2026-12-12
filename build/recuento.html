@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="css/main.css?v=1.84">
+  <link rel="stylesheet" href="css/main.css?v=1.90">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   
 </head>
@@ -28,20 +28,28 @@
       </div>
       <label class="cookie__category">
         <input type="checkbox" data-consent-category="analytics">
-        <span><strong>Análisis</strong><small>Google Analytics nos ayuda a comprender cómo se usa el sitio.</small></span>
+        <details>
+          <summary>Análisis</summary>
+          <small>Google Analytics nos ayuda a comprender cómo se usa el sitio.</small>
+        </details>
       </label>
       <label class="cookie__category">
         <input type="checkbox" data-consent-category="marketing">
-        <span><strong>Publicidad</strong><small>Meta Pixel nos ayuda a medir la publicidad en Facebook e Instagram.</small></span>
+        <details>
+          <summary>Publicidad</summary>
+          <small>Meta Pixel nos ayuda a medir la publicidad en Facebook e Instagram.</small>
+        </details>
       </label>
     </div>
     <div class="cookie__actions">
       <button type="button" class="cookie__btn cookie__btn--yes" data-consent-accept aria-pressed="false">Aceptar todo</button>
-      <button type="button" class="cookie__btn cookie__btn--no" data-consent-reject aria-pressed="false">Rechazar opcionales</button>
-      <button type="button" class="cookie__btn cookie__btn--save" data-consent-save>Guardar selección</button>
-      <button type="button" class="cookie__btn cookie__btn--close" data-consent-close>Cerrar</button>
+      <button type="button" class="cookie__btn cookie__btn--no" data-consent-reject aria-pressed="false">Rechazar</button>
+      <button type="button" class="cookie__btn cookie__btn--save" data-consent-save>Guardar</button>
     </div>
-    <a class="cookie__privacy" href="#privacy">Política de privacidad</a>
+    <div class="cookie__privacy-box">
+      <a class="cookie__privacy cookie__privacy-link" href="#privacy">Política de privacidad</a>
+      <button type="button" class="cookie__privacy" data-consent-close>Cerrar</button>
+    </div>
   </div>
 </dialog>
   <header class="wrap " id="home">
@@ -670,666 +678,95 @@
           </a>
         </li>
         <li class="footer-links__item">
+          <!-- <span id="data-policy"></span> -->
           <details class="privacy" id="privacy-policy">
             <summary class="privacy__summary">
-              Política de Privacidad
+              Política de privacidad y tratamiento de datos
             </summary>
             
             <div class="privacy__title">
-              Actualizado: 01 de junio de 2024
+              Última actualización: 1 de octubre de 2026
             </div>
             <p class="privacy__text">
-              Al visitar nuestro sitio web y utilizar nuestros servicios, usted acepta los términos de nuestra
-política de
-privacidad.
+              Esta Política explica qué información se trata al visitar este sitio web y comprar un curso. Las compras habituales se tramitan directamente en LAVA.top.
             </p>
             
             <div class="privacy__title">
-              1. Recopilación y Uso de Información
+              1. Quién es responsable de sus datos
             </div>
             <p class="privacy__text">
-              Recopilamos y almacenamos los datos personales de los visitantes de nuestro sitio web solo cuando ellos
-los
-proporcionan voluntariamente (por ejemplo, al realizar un pedido o registrarse para un curso). Los datos personales que
-podemos recopilar incluyen su nombre y dirección de correo electrónico.
+              Responsable del tratamiento: empresaria individual Elena Pronina (Individual Entrepreneur Elena Pronina), Georgia. Dirección: 4, 1.er callejón de Teimuraz Beridze, 2.ª planta, Batumi, Georgia. Correo: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>.
             </p>
             
             <div class="privacy__title">
-              2. Datos Estadísticos y Análisis
+              2. Compra de cursos a través de LAVA.top
             </div>
             <p class="privacy__text">
-              Utilizamos herramientas como <b>Google Analytics</b> y <b>Facebook Pixel</b> para recopilar datos
-estadísticos y
-analizar cómo
-los visitantes usan nuestro sitio web. Estas herramientas pueden usar cookies para rastrear su actividad. Puede optar
-por no participar en la recopilación de datos seleccionando la configuración apropiada en su navegador o en este sitio.
+              Este sitio presenta los cursos y enlaces a sus páginas de compra en LAVA.top. Usted introduce su correo, datos de pago y demás información solicitada en LAVA.top, no en este sitio informativo. LAVA trata esos datos conforme a su propia política. Este sitio no recibe datos de tarjeta ni información de compra. Política de LAVA: <a class="privacy__link" href="https://lava.top/en/docs/policy" target="_blank" rel="noopener noreferrer">lava.top/en/docs/policy</a>.
             </p>
             
             <div class="privacy__title">
-              3. Procesamiento de Datos de Contacto
+              3. Cookies, preferencias y analítica
             </div>
             <p class="privacy__text">
-              Para cumplir con los términos del acuerdo de oferta pública publicado en nuestro sitio web, procesamos
-los datos de
-contacto de los clientes, como direcciones de correo electrónico, para confirmar la prestación de servicios y emitir
-documentos relevantes (por ejemplo, recibos/facturas).
+              La elección del banner se guarda en localStorage del navegador, no en una cookie. Registra las categorías, la versión y las fechas de guardado y caducidad, y es válida hasta 180 días. Al caducar, se elimina la próxima vez que el sitio lo comprueba; borrar o bloquear el almacenamiento puede hacer que vuelva a aparecer el banner. Puede cambiar o retirar su elección en el botón de configuración del pie de página. Google Analytics y Meta Pixel solo se cargan tras obtener consentimiento separado para las categorías correspondientes. Al retirarlo se desactiva la carga futura; las cookies de terceros ya instaladas pueden permanecer hasta eliminarse o caducar.
             </p>
             
             <div class="privacy__title">
-              4. Transferencia de Datos a Terceros
+              4. Datos analíticos, registros y conservación
             </div>
             <p class="privacy__text">
-              No transferimos los datos analíticos y estadísticos recopilados a terceros, excepto cuando lo exija la
-ley. El procesamiento de los datos de contacto de los clientes se realiza únicamente para cumplir con los términos del
-acuerdo
-de oferta pública y no se transfiere a terceros sin su consentimiento.
+              Tras el consentimiento, Google Analytics y Meta Pixel pueden recibir páginas visitadas, acciones, identificadores en línea, datos técnicos del navegador/dispositivo y ubicación aproximada. La información se envía a Google y Meta conforme a sus políticas: <a class="privacy__link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a> · <a class="privacy__link" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta</a>. El proveedor de alojamiento puede tratar registros técnicos (como IP, hora y URL) para operar y proteger el sitio; su conservación depende de la configuración del alojamiento. La información introducida directamente en LAVA.top se conserva según las reglas de LAVA.
             </p>
             
             <div class="privacy__title">
-              5. Preguntas y Contactos
+              5. Quién recibe la información
             </div>
             <p class="privacy__text">
-              Si tiene alguna pregunta con respecto a nuestra política de privacidad, comuníquese con la autora del
-curso Elena
-Pronina en <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
+              Si acepta la analítica, la información sobre sus visitas a este sitio se envía a Google Analytics y Meta Pixel. Consulte las <a class='privacy__link' href='https://policies.google.com/privacy' target='_blank' rel='noopener noreferrer'>políticas de Google</a> y <a class='privacy__link' href='https://www.facebook.com/privacy/policy/' target='_blank' rel='noopener noreferrer'>Meta</a>. Al comprar un curso, accede a LAVA.top e introduce allí sus datos. El tratamiento se explica en la <a class='privacy__link' href='https://lava.top/en/docs/policy' target='_blank' rel='noopener noreferrer'>Política de privacidad de LAVA</a>.
             </p>
             
             <div class="privacy__title">
-              6. Cambios en la Política de Privacidad
+              6. Consultas sobre datos y sus derechos
             </div>
             <p class="privacy__text">
-              Nos reservamos el derecho de hacer cambios a nuestra política de privacidad. Cualquier cambio se
-publicará en esta
-página.<br>¡Gracias por utilizar nuestros servicios!
+              Este sitio no crea cuentas de cliente ni recibe correos electrónicos o datos de pago para las compras habituales. Sí guarda sus preferencias de cookies, y el proveedor de alojamiento puede conservar registros técnicos como se explica arriba. Si tiene preguntas sobre la información tratada por este sitio o desea ejercer los derechos previstos en la legislación aplicable, escríbanos a <a class='privacy__link' href='mailto:macaron.by.elena@gmail.com'>macaron.by.elena@gmail.com</a>. Puede cambiar o retirar el consentimiento para analítica en la configuración de cookies del pie de página. Para consultar los datos que introdujo en LAVA.top, contacte directamente con LAVA. Si considera que se han vulnerado sus derechos, puede acudir a la autoridad de control competente de Georgia, la Oficina Estatal de Auditoría.
+            </p>
+            
+            <div class="privacy__title">
+              7. Cambios en esta Política
+            </div>
+            <p class="privacy__text">
+              Podemos actualizar esta Política si cambian el sitio, los servicios o la legislación aplicable. La versión revisada se publicará aquí con la fecha actualizada.
             </p>
             
           </details>
         </li>
         <li class="footer-links__item">
-          <details class="privacy">
+          <details class="privacy" id="public-offer">
             <summary class="privacy__summary">
-              Data Processing Policy (only English)
+              Oferta pública
             </summary>
-            
-            <div class="privacy__title">
-              1. Introduction
-            </div>
-            <p class="privacy__text">
-              This Data Processing Policy (hereinafter referred to as the "Policy") defines the procedure for
-processing personal data adhered to by Individual Entrepreneur Elena Pronina
-(hereinafter referred to as the "Company") in accordance with the Law of Georgia on Personal Data Protection.
-            </p>
-            
-            <div class="privacy__title">
-              2. Definitions
-            </div>
-            <p class="privacy__text">
-              Personal Data — any information relating directly or indirectly to an identified or identifiable natural
-person (data subject).<br>
-Data Processing — any action or set of actions performed on personal data, including collection, recording,
-systematization, accumulation, storage, clarification (updating, changing), extraction, use, transfer (distribution,
-provision, access), anonymization, blocking, deletion, destruction of personal data.<br>
-Data Subject — an individual to whom the personal data relates.<br>
-Operator — a person organizing and/or carrying out the processing of personal data.
-            </p>
-            
-            <div class="privacy__title">
-              3. Purposes of Personal Data Processing
-            </div>
-            <p class="privacy__text">
-              The Company processes personal data for the following purposes:<br>
-Conclusion and execution of contracts.<br>
-Provision of services.<br>
-Accounting.<br>
-Compliance with legal requirements.<br>
-Marketing research and mailings (with the consent of the data subject).
-            </p>
-            
-            <div class="privacy__title">
-              4. Principles of Personal Data Processing
-            </div>
-            <p class="privacy__text">
-              The Company adheres to the following principles when processing personal data:<br>
-Legality and fairness.<br>
-Limitation of processing to the achievement of specific, pre-defined, and legitimate purposes.<br>
-Minimization of the collection and volume of processed data.<br>
-Accuracy, sufficiency, and relevance of data.<br>
-Data retention no longer than necessary for the purposes of processing.
-            </p>
-            
-            <div class="privacy__title">
-              5. Rights of Data Subjects
-            </div>
-            <p class="privacy__text">
-              Data subjects have the right to:<br>
-Access their personal data.<br>
-Rectify, update, or delete their data.
+            <div class="privacy__title">Oferta pública de acceso a cursos digitales</div>
+<p class="privacy__text">Última actualización: 1 de octubre de 2026</p>
+<p class="privacy__text">Esta oferta pública («Oferta») la realiza la empresaria individual Elena Pronina, número de registro/identificación 345746963, domicilio registrado: Georgia, Batumi, 4, 1.er callejón de Teimuraz Beridze, 2.ª planta («Vendedora»). Contacto: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>.</p>
+<div class="privacy__title">1. Qué compra el comprador</div>
+<p class="privacy__text">La Vendedora proporciona acceso de pago al curso digital seleccionado por el comprador en lava.top («LAVA»). El nombre y el idioma del curso, los materiales, el precio, la moneda, el periodo de acceso y el soporte incluido se indican en la página del producto y/o en el proceso de compra de LAVA antes del pago y forman parte del pedido. El curso es un recurso práctico e informativo sobre repostería. No es un programa educativo acreditado, no otorga una cualificación reconocida por el Estado ni una licencia profesional y no se emite certificado de finalización. Los resultados pueden variar.</p>
+<div class="privacy__title">2. Pedido y pago</div>
+<p class="privacy__text">El comprador realiza y paga el pedido a través de LAVA. Según las Condiciones de Servicio aplicables de LAVA, el servicio actúa como agente de pago de la Vendedora para cobrar el pago. El pago aceptado por LAVA para el pedido se considera realizado a la Vendedora. El contrato de acceso al curso se concluye cuando LAVA confirma el pago. La Vendedora proporciona el acceso adquirido; LAVA proporciona su plataforma y servicios relacionados con el pago conforme a sus propios términos. El comprador debe revisar las condiciones y avisos que LAVA muestre durante la compra.</p>
+<div class="privacy__title">3. Acceso y asistencia</div>
+<p class="privacy__text">La Vendedora garantiza el acceso al curso adquirido durante 12 meses desde la fecha del pago confirmado. El acceso se proporciona por el método indicado en la página del producto o en el pedido de LAVA. Transcurrido ese periodo, no se garantiza que el acceso continúe y la Vendedora no está obligada a restablecer el acceso perdido o eliminado, salvo que lo exija la ley aplicable. La asistencia personal, los comentarios u otro apoyo solo están incluidos si se indican expresamente en la descripción del producto, que también especificará el canal, el periodo y los límites.</p>
+<div class="privacy__title">4. Cancelaciones y reembolsos</div>
+<p class="privacy__text">El comprador debe enviar la solicitud de reembolso a la Vendedora mediante el procedimiento de LAVA disponible para el pedido. LAVA puede remitir la solicitud, examinarla conforme a sus Condiciones de Servicio y procedimiento de reembolso y tramitar cualquier reembolso aprobado mediante el método de pago disponible. La Vendedora puede responder o presentar objeciones según permita ese procedimiento. Nada en esta Oferta elimina ni restringe los derechos o recursos del consumidor establecidos por la legislación imperativa aplicable.</p>
+<div class="privacy__title">5. Materiales del curso y seguridad</div>
+<p class="privacy__text">Los derechos de propiedad intelectual sobre los materiales pertenecen a la Vendedora o al titular correspondiente. Tras el pago, el comprador recibe un derecho personal, no exclusivo e intransferible para utilizar los materiales con fines de aprendizaje individual durante el periodo de acceso garantizado. Sin autorización escrita del titular, no puede compartir el acceso a la cuenta, publicar, distribuir, revender ni poner de otro modo los archivos o grabaciones del curso a disposición de terceros. Esto no impide aplicar legalmente las habilidades aprendidas en actividades personales o profesionales. Si el curso incluye aportaciones de otro autor, la Vendedora ofrece acceso solo en la medida en que esté autorizada. El comprador es responsable de utilizar de forma segura las recetas, los equipos y las instrucciones de manipulación de alimentos y de cumplir los requisitos aplicables.</p>
+<div class="privacy__title">6. Disponibilidad, datos y contacto</div>
+<p class="privacy__text">El acceso puede depender de la plataforma de LAVA, de la conexión a Internet y de dispositivos compatibles. Si un problema técnico impide el acceso, el comprador puede usar el soporte de LAVA y también contactar con la Vendedora en <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>. El comprador introduce los datos del pedido y del pago en LAVA. LAVA los trata conforme a su política de privacidad y sus condiciones y puede facilitar a la Vendedora la información necesaria para gestionar el pedido, proporcionar acceso, responder a una solicitud o cumplir obligaciones legales, según sus avisos. El tratamiento realizado por la Vendedora se describe en la <a class="privacy__link" href="/es.html#privacy-policy">Política de privacidad y tratamiento de datos personales</a>.</p>
+<div class="privacy__title">7. Cambios y legislación aplicable</div>
+<p class="privacy__text">La versión revisada de la Oferta se aplica a los pedidos realizados después de su publicación. Para un pedido ya realizado se aplica la versión vigente en la fecha del pedido, salvo acuerdo distinto o exigencia legal. Esta Oferta se rige por la legislación aplicable a la Vendedora y a la transacción. No excluye las protecciones imperativas del consumidor ni impide presentar una reclamación ante un tribunal o autoridad cuando la ley lo permita. Las consultas o reclamaciones sobre las obligaciones de la Vendedora pueden dirigirse a ella; el comprador también puede utilizar los procedimientos de soporte y reembolso de LAVA.</p>
+<div class="privacy__title">Datos de la Vendedora</div>
+<p class="privacy__text"><strong>Empresaria individual Elena Pronina</strong><br>Número de registro/identificación: 345746963<br>Dirección: Georgia, Batumi, 4, 1.er callejón de Teimuraz Beridze, 2.ª planta<br>Correo: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a></p>
 
-            </p>
-            
-            <div class="privacy__title">
-              6. Personal Data Protection Measures
-            </div>
-            <p class="privacy__text">
-              The Company takes necessary organizational and technical measures to protect personal data from
-unauthorized or accidental access, destruction, alteration, blocking, copying, provision, dissemination, as well as from
-other unlawful actions.
-            </p>
-            
-            <div class="privacy__title">
-              7. Transfer of Personal Data to Third Parties
-            </div>
-            <p class="privacy__text">
-              Transfer of personal data to third parties is carried out only with the consent of the data subject,
-except in cases provided for by law.
-            </p>
-            
-            <div class="privacy__title">
-              8. Company Obligations
-            </div>
-            <p class="privacy__text">
-              The Company undertakes to:<br>
-Process personal data in accordance with the law.<br>
-Inform data subjects of their rights.<br>
-Notify data subjects of incidents of data leakage or unauthorized access to their personal data.
-            </p>
-            
-            <div class="privacy__title">
-              9. Contact Information
-            </div>
-            <p class="privacy__text">
-              For any questions related to the processing of personal data, data subjects may contact:<br>
-<b>Legal address</b>: Georgia, Batumi city, Teimuraz Beridze 1 alley, № 4, floor 2<br>
-<b>Email</b>: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
-            </p>
-            
-            <div class="privacy__title">
-              10. Changes and Amendments
-            </div>
-            <p class="privacy__text">
-              The Company reserves the right to make changes to this Policy. The new version of the Policy comes into
-force from the moment it is published on the Company’s website, unless otherwise provided by the new version of the
-Policy.
-            </p>
-            
-          </details>
-        </li>
-        <li class="footer-links__item">
-          <details class="privacy">
-            <summary class="privacy__summary">
-              Public Contract (only English)
-            </summary>
-            
-            <div class="privacy__title">
-              
-PUBLIC CONTRACT FOR THE PROVISION OF COMPREHENSIVE SERVICES IN TRAINING COURSES
-
-            </div>
-            <p class="privacy__text">
-              Before paying for services, please read the terms of this Public Contract for the provision of
-comprehensive services in training courses (hereinafter - the Contract). If you do not accept the terms of the Contract
-in full, you have no right to use the services for any purpose. Ignorance of the Contract or its terms does not exempt
-from mandatory compliance with the terms and conditions of this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-1. SUBJECT OF THE AGREEMENT AND THE PROCEDURE FOR ITS CONCLUSION
-
-            </div>
-            <p class="privacy__text">
-              
-1.1. This Contract is a public agreement outlining the provision of comprehensive services in training
-courses, as well as mutual rights, obligations and procedures of the <b>Individual Entrepreneur Elena Pronina</b>
-(identification number: 345746963, registered in: Georgia, Batumi city, Teimuraz Beridze 1 alley, № 4, floor 2, passport
-number 76 4923335), hereinafter referred to as the "Contractor", and an indefinite group of individuals and legal
-entities who accept this Contract, hereinafter referred to as the "Customer", collectively referred to as the
-"Parties".
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.2. Under this Contract, the Contractor undertakes to provide paid services by granting access to training courses.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.3. An approximate list and conditions of the provided services are posted on the website https://macaron-by-elena.com,
-as well as on other messengers and platforms owned by the Contractor. By accepting this offer, the Customer confirms
-that they agree with the described volumes and types of services provided, the conditions of their provision, as well as
-all the essential terms of the Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.4. The Contractor undertakes to:<br>
-- provide the Customer with personal access to course files;<br>
-- provide the Customer with feedback through written responses to questions during the period of the training program.
-
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.5. The Customer undertakes to accept the Services specified in clauses 1.2 and 1.3 of this Contract and to pay for
-them in a timely manner in accordance with the terms and conditions set forth in this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.6. The text of this Contract is published (posted) on the Internet at the following address:
-https://macaron-by-elena.com and constitutes a public offer from the Contractor, addressed to an indefinite circle of
-individuals and legal entities, to conclude this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.7. The conclusion of this Contract is carried out by the Customer joining this Contract, that is, by the Customer
-accepting the terms of this Contract in full, without any conditions, exceptions, or reservations.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.8. The fact of the Customer accepting the provided services is the payment made by the Customer to the Contractor`s
-details specified in this Contract, or to the details of the direct service providers to whom the Customer was directed
-by the Contractor through the website https://macaron-by-elena.com.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-1.9. The Customer`s action of accepting the offer signifies the Customer`s full and unconditional acceptance of the
-terms of this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              2. TERMS OF SERVICE
-            </div>
-            <p class="privacy__text">
-              
-2.1. The documents necessary for fulfilling the conditions of this Contract may be delivered or sent by the Contractor
-to the Customer in one of the following ways:<br>
-- personally via email or messengers;<br>
-- by providing the Customer with access to Telegram channels;<br>
-- through the personal account of the course purchase service.
-
-            </p>
-            
-            <div class="privacy__title">
-              3. OBLIGATIONS AND RIGHTS OF THE PARTIES
-            </div>
-            <p class="privacy__text">
-              
-
-
-            </p>
-            
-            <div class="privacy__title">
-              3.1. The contractor is obliged to:
-            </div>
-            <p class="privacy__text">
-              
-3.1.1. Organize and ensure the proper and high-quality provision of services specified in clauses 1.2 and 1.3 of this
-Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.1.2. Timely check emails sent to the email address <a class="privacy__link"
-  href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>, as well as messages in messengers
-(WhatsApp, Telegram, etc.) from the addresses used by the Customer when placing the order.
-
-            </p>
-            
-            <div class="privacy__title">
-              3.2. The Contractor has the right to:
-            </div>
-            <p class="privacy__text">
-              
-3.2.1. Demand payment for the services in accordance with the price list on the website https://macaron-by-elena.com.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.2.2. Require the Customer to comply with the terms of this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.2.3. Engage third parties to provide services under this Contract, being responsible for their actions as if they were
-the Contractor`s own.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.2.4. Make changes to the text of this Contract unilaterally without prior agreement with the Customer. The text of the
-changes (additions) to this Contract or its new edition will be brought to the public by posting (publishing) the
-relevant information at https://macaron-by-elena.com. The Contractor does not undertake the obligation to notify the
-Customer of the changes (additions) made by mailing.
-
-            </p>
-            
-            <div class="privacy__title">
-              3.3. The customer is obliged to:
-            </div>
-            <p class="privacy__text">
-              
-3.3.1. Pay the cost of the services provided by the Contractor in the form of 100% prepayment.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.3.2. Provide reliable information when concluding the Contract and complete information necessary for the Contractor
-for the proper provision of services.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.3.3. Comply with the rules and instructions established by the Contractor related to the provision of services.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.3.4. Not use the training materials provided by the Contractor for commercial purposes without the written consent of
-the Contractor.
-
-            </p>
-            
-            <div class="privacy__title">
-              3.4. The customer has the right to:
-            </div>
-            <p class="privacy__text">
-              
-3.4.1. Receive services of proper quality in accordance with the terms of this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.4.2. Monitor the quality of services provided by the Contractor and the companies/specialists who directly provide the
-services, and if necessary, make suggestions for their improvement.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.4.3. Contact the Contractor for clarifications on all issues related to the provision of services and receive answers
-within a reasonable time.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-3.4.4. Terminate this Contract in the manner and under the conditions provided in this Contract and applicable law.
-
-            </p>
-            
-            <div class="privacy__title">
-              4. PROCEDURE, CONDITIONS AND FORM OF PAYMENTS
-            </div>
-            <p class="privacy__text">
-              
-4.1. The cost of services under this Contract is determined according to the price list posted on the website
-https://macaron-by-elena.com.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-4.2. The date of payment will be the day when funds are credited to the details of the Contractor or directly to the
-specialists providing the service.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-4.3. All costs associated with making payments under this Contract to the account of the Contractor shall be borne by
-the Customer.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-4.4. The Contractor draws up a primary accounting document (Receipt/ Invoice), confirming the fact of rendering services
-to the Customer.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-4.5. Payment for the services is made to the accounts of the Contractor or the specialists to whom the Contractor has
-directed the Customer. Payment for Georgian Customers is made in Georgian Lari (GEL) at the exchange rate of the
-National Bank of Georgia on the day of payment. For all other Customers, payment in another currency is possible
-according to the Contractor`s account details.
-
-            </p>
-            
-            <div class="privacy__title">
-              5. OTHER TERMS
-            </div>
-            <p class="privacy__text">
-              
-5.1. The Contract is considered concluded from the moment the Contractor receives 100% prepayment from the Customer. The
-date of acceptance of this Contract is the date the Contractor receives the specified prepayment.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.2. This Contract is drawn up in Russian and English.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.3. The Parties shall maintain confidentiality with respect to all information received by them in connection with the
-conclusion and execution of this agreement, and will do everything possible to prevent unauthorized disclosure of the
-information received.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.4. By providing personal data, the Customer confirms their consent to the processing of such data (including
-collection, systematization, accumulation, storage, clarification, use, transfer, blocking, destruction, cross-border
-transfer, and other) and to receiving emails and SMS messages.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.5. The processing of personal data is carried out in accordance with the Privacy Policy and the Data Processing Policy
-posted on the Contractor`s website https://macaron-by-elena.com.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.6. The Contractor has the exclusive right to interpret the provisions and conditions of this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.7. The Parties agree that they unconditionally recognize the legal force of any documents, transmitted via
-communication channels (e-mail, fax, instant messengers, CRM systems) along with documents executed in simple written
-form on paper. At the same time, the Parties acknowledge that receiving and/or sending letters from email addresses, fax
-or instant messengers is the official correspondence of the Parties.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.8. The Parties undertake to inform each other about changes in postal, legal addresses, e-mail addresses, messenger
-accounts, bank details and other personal data via e-mail within 5 (five) calendar days from the date of such change.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.9. The Contractor has the right to unilaterally refuse to execute this Contract in the following cases:<br>
-- The Customer`s breach of their obligations under this Agreement, hindering the Contractor`s execution of the
-Contract;<br>
-- The Customer`s display of aggression or disrespect towards the Contractor, its representatives, companies, and
-specialists;<br>
-- The Customer`s provision of deliberately false information during the conclusion and/or execution of the Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.10. The Customer has the right to refuse to execute this Contract unilaterally. The advance payment made by the
-Customer is non-refundable.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.11. The Party exercising the right to unilateral refusal of the Contract shall notify the other Party by sending a
-corresponding notification via email to <a class="privacy__link"
-  href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>. The Contract is considered terminated on the
-day the
-Party receives such notification.
-
-            </p>
-            
-            <div class="privacy__title">
-              
-            </div>
-            <p class="privacy__text">
-              
-5.12. This Contract may be terminated by mutual agreement of the parties, as well as in the event of the exercise of the
-right to unilateral refusal by either party in cases provided for in this Contract.
-
-            </p>
-            
-            <div class="privacy__title">
-              6. DETAILS OF THE PERFORMERS
-            </div>
-            <p class="privacy__text">
-              
-<b>Individual Entrepreneur Elena Pronina</b><br>
-Legal address: Georgia, Batumi city, Teimuraz Beridze 1 alley, № 4, floor 2<br>
-Entrepreneur Identification Number: <b>345746963</b><br>
-Payment details: JSC TBC Bank<br>
-Bank code – TBCBGE 22<br>
-Name of Beneficiary – <b>Elena Pronina</b><br>
-Ben’s account – <b>GE65TB7559345064400012</b><br>
-Email: <a class="privacy__link" href="mailto:macaron.by.elena@gmail.com">macaron.by.elena@gmail.com</a>
-
-            </p>
-            
           </details>
         </li>
         <li class="footer-links__item footer-links__item--cookie-settings">

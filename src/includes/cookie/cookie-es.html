@@ -10,19 +10,27 @@
       </div>
       <label class="cookie__category">
         <input type="checkbox" data-consent-category="analytics">
-        <span><strong>{{ text.cookie.analytics.es }}</strong><small>{{ text.cookie.analyticsDescription.es }}</small></span>
+        <details>
+          <summary>{{ text.cookie.analytics.es }}</summary>
+          <small>{{ text.cookie.analyticsDescription.es }}</small>
+        </details>
       </label>
       <label class="cookie__category">
         <input type="checkbox" data-consent-category="marketing">
-        <span><strong>{{ text.cookie.marketing.es }}</strong><small>{{ text.cookie.marketingDescription.es }}</small></span>
+        <details>
+          <summary>{{ text.cookie.marketing.es }}</summary>
+          <small>{{ text.cookie.marketingDescription.es }}</small>
+        </details>
       </label>
     </div>
     <div class="cookie__actions">
       <button type="button" class="cookie__btn cookie__btn--yes" data-consent-accept aria-pressed="false">{{ text.cookie.accept.es }}</button>
       <button type="button" class="cookie__btn cookie__btn--no" data-consent-reject aria-pressed="false">{{ text.cookie.reject.es }}</button>
       <button type="button" class="cookie__btn cookie__btn--save" data-consent-save>{{ text.cookie.save.es }}</button>
-      <button type="button" class="cookie__btn cookie__btn--close" data-consent-close>{{ text.cookie.close.es }}</button>
     </div>
-    <a class="cookie__privacy" href="#privacy">{{ text.cookie.privacy.es }}</a>
+    <div class="cookie__privacy-box">
+      <a class="cookie__privacy cookie__privacy-link" href="#privacy">{{ text.cookie.privacy.es }}</a>
+      <button type="button" class="cookie__privacy" data-consent-close>{{ text.cookie.close.es }}</button>
+    </div>
   </div>
 </dialog>

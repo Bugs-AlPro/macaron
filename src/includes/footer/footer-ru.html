@@ -18,6 +18,7 @@
           </a>
         </li>
         <li class="footer-links__item">
+          <!-- <span id="data-policy"></span> -->
           <details class="privacy" id="privacy-policy">
             <summary class="privacy__summary">
               {{ translate.text.privacy.ru }}
@@ -33,33 +34,11 @@
           </details>
         </li>
         <li class="footer-links__item">
-          <details class="privacy">
-            <summary class="privacy__summary">
-              {{ translate.text.data.ru }}
-            </summary>
-            {% for item in translate.data %}
-            <div class="privacy__title">
-              {{ item.titleRu }}
-            </div>
-            <p class="privacy__text">
-              {{ item.descriptionRu | safe }}
-            </p>
-            {% endfor %}
-          </details>
-        </li>
-        <li class="footer-links__item">
-          <details class="privacy">
+          <details class="privacy" id="public-offer">
             <summary class="privacy__summary">
               {{ translate.text.contract.ru }}
             </summary>
-            {% for item in translate.contract %}
-            <div class="privacy__title">
-              {{ item.titleRu }}
-            </div>
-            <p class="privacy__text">
-              {{ item.descriptionRu | safe }}
-            </p>
-            {% endfor %}
+            {% include "includes/footer/public-offer-ru.html" %}
           </details>
         </li>
         <li class="footer-links__item footer-links__item--cookie-settings">
